@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<!-- saved from url=(0052)https://maoukarinchanrpg.com/start.html?t=1755840485 -->
+<html lang="ja"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <title>DMM GAME PLAYERはお持ちですか？</title>
+    
+    <meta name="robots" content="noindex,nofollow">
+    <style>
+      body {
+        width: 600px;
+        min-width: 600px;
+        margin: 0;
+        padding: 0;
+        font-family: 'メイリオ', Meiryo, 'Hiragino Kaku Gothic Pro',
+          'ヒラギノ角ゴ Pro W3', 'ＭＳ Ｐゴシック', Verdana, sans-serif;
+        overflow: hidden;
+      }
+      #w {
+        width: 600px;
+        min-width: 600px;
+        height: 350px;
+        margin: 0;
+        padding: 0;
+        background-color: #fff;
+      }
+      /*==============================[ h1 ]*/
+      #header {
+        margin: 0;
+        padding: 25px 0;
+        background: #333;
+      }
+      h1 {
+        position: relative;
+        margin: 0 auto;
+        background: #333;
+        color: #fff;
+        font-size: 29px;
+        font-weight: bold;
+        text-align: center;
+        line-height: 1.5;
+      }
+      #header p {
+        margin: 5px 0;
+        color: #fff;
+        font-size: 12px;
+        text-align: center;
+      }
+
+      /*==============================[ container ]*/
+
+      /*==============================[ .box-btn ]*/
+      .box-btn {
+        display: inline-block;
+        width: 600px;
+        margin: 20px 0 10px;
+        padding: 0;
+        list-style: none;
+        text-align: center;
+      }
+      .box-btn > li {
+        float: left;
+        width: 280px;
+        padding: 0 10px;
+      }
+      .box-btn > li p {
+        margin: 5px;
+        font-size: 20px;
+        color: #333;
+      }
+      .box-btn > li .btn {
+        position: relative;
+        display: block;
+        width: 270px;
+        height: 70px;
+        margin: 0 auto;
+        border-radius: 2px;
+        box-shadow: 0 1px 1px 0 black, 1px 1px 0 rgba(255, 255, 255, 0.2) inset;
+        color: #fff;
+        text-align: center;
+        text-decoration: none;
+        text-shadow: 0 -2px 0 rgba(0, 0, 0, 0.2);
+        font-size: 20px;
+        line-height: 1.1;
+        transition: background-color 0.2s ease-in;
+      }
+      .box-btn > li .btn.btn-start {
+        background-color: #189efc;
+        background-image: -moz-linear-gradient(
+          to top,
+          rgba(0, 0, 0, 0.2) 0%,
+          rgba(255, 255, 255, 0.2) 100%
+        );
+        background-image: -webkit-linear-gradient(
+          to top,
+          rgba(0, 0, 0, 0.2) 0%,
+          rgba(255, 255, 255, 0.2) 100%
+        );
+        background-image: -ms-linear-gradient(
+          to top,
+          rgba(0, 0, 0, 0.2) 0%,
+          rgba(255, 255, 255, 0.2) 100%
+        );
+        background-image: linear-gradient(
+          to top,
+          rgba(0, 0, 0, 0.2) 0%,
+          rgba(255, 255, 255, 0.2) 100%
+        );
+      }
+      .box-btn > li .btn.btn-start:hover {
+        position: relative;
+        top: 3px;
+        background-color: #21beff;
+        box-shadow: 0 -1px 1px 0 #494949,
+          1px 1px 0 rgba(255, 255, 255, 0.2) inset;
+      }
+      .box-btn > li .btn.btn-install {
+        background-color: #ff9000;
+        background-image: -moz-linear-gradient(
+          to top,
+          rgba(0, 0, 0, 0.1) 0%,
+          rgba(255, 255, 255, 0.2) 100%
+        );
+        background-image: -webkit-linear-gradient(
+          to top,
+          rgba(0, 0, 0, 0.1) 0%,
+          rgba(255, 255, 255, 0.2) 100%
+        );
+        background-image: -ms-linear-gradient(
+          to top,
+          rgba(0, 0, 0, 0.1) 0%,
+          rgba(255, 255, 255, 0.2) 100%
+        );
+        background-image: linear-gradient(
+          0deg,
+          rgba(0, 0, 0, 0.1) 0%,
+          rgba(255, 255, 255, 0.2) 100%
+        );
+      }
+      .box-btn > li .btn.btn-install:hover {
+        position: relative;
+        top: 3px;
+        background-color: #ffae00;
+        box-shadow: 0 -1px 1px 0 #494949,
+          1px 1px 0 rgba(255, 255, 255, 0.2) inset;
+      }
+      .box-btn > li .btn.btn-start span {
+        position: relative;
+        top: 25px;
+      }
+      .box-btn > li .btn.btn-install span {
+        position: relative;
+        top: 15px;
+      }
+      .list-OS {
+        display: inline-block;
+        margin: 0;
+        padding: 0;
+      }
+      .list-OS li {
+        float: left;
+        list-style: none;
+      }
+      .list-OS li a span {
+        font-size: 18px;
+      }
+      .box-btn > li .btn.win,
+      .box-btn > li .btn.mac {
+        width: 130px;
+        margin: 0 5px;
+      }
+      .box-btn > li .btn.is-mac {
+        display: none;
+      }
+      .box-btn.mac > li .is-win {
+        display: none;
+      }
+      .box-btn.mac > li .is-mac {
+        display: block;
+      }
+      .box-btn > li.start-disabled {
+        display: none;
+      }
+      .box-btn > li .btn.btn-loading {
+        background: #b4e0ff;
+        cursor: default;
+      }
+      .box-btn > li .btn.btn-loading img {
+        position: absolute;
+        top: 22px;
+        left: 47px;
+      }
+      .box-btn > li .btn.btn-loading span {
+        position: relative;
+        top: 25px;
+        padding-left: 30px;
+      }
+      .box-btn.is-btn-disabled > li.start-enabled {
+        display: none;
+      }
+      .box-btn.is-btn-disabled > li.start-disabled {
+        display: block;
+      }
+      /*==============================[ .link-player ]*/
+      .link-player {
+        display: block;
+        margin: 0 auto;
+        color: #005fc0;
+        font-size: 18px;
+        text-align: center;
+      }
+      .link-player.is-notinstalled {
+        margin-top: -10px;
+      }
+      .link-player a {
+        display: inline-block;
+      }
+      .link-player a:hover {
+        color: #e20;
+      }
+      .link-player a:visited {
+        color: #909;
+        text-decoration: none;
+      }
+      /*==============================[ .link-player ]*/
+      .tx-warning {
+        display: none;
+        margin: 10px 15px -20px;
+        padding: 4px 0;
+        color: #c00;
+        text-align: center;
+        font-size: 14px;
+        font-weight: bold;
+        border: 1px solid #c00;
+        border-radius: 2px;
+      }
+      .tx-warning.is-notwindow {
+        display: block;
+      }
+      .tx-warning.is-notwindow + .tx-install {
+        border-top: 1px solid #fff;
+        padding-top: 0;
+        background: #fff;
+      }
+      .tx-install {
+        display: none;
+        margin: 10px 15px -20px;
+        padding: 4px 0;
+        color: #c00;
+        text-align: center;
+        font-size: 12px;
+        font-weight: bold;
+        border: 1px solid #c00;
+        border-radius: 2px;
+      }
+      .tx-install.is-notinstalled {
+        display: block;
+      }
+      .box-btn.inactive,
+      .link-terms.inactive {
+        display: none;
+      }
+      .tx-warning {
+        font-size: 18px;
+        padding: 8px 0;
+        margin-bottom: 10px;
+      }
+      .tx-terms {
+        font-size: 12px;
+        box-sizing: border-box;
+        text-align: center;
+        color: rgba(0, 0, 0, 0.6);
+      }
+      .tx-terms a {
+        color: rgba(0, 0, 0, 0.6);
+      }
+      .tx-terms a:hover {
+        color: #e20;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="w">
+      <div id="header">
+        <h1>DMM GAME PLAYER はお持ちですか？</h1>
+        <p>
+          このゲームをプレイするためには、DMM GAME
+          PLAYERをインストールしておく必要があります。
+        </p>
+      </div>
+      <div class="container">
+        <p class="tx-warning tx-warning--win">このゲームはWindows専用です。</p>
+        <p class="tx-warning tx-warning--pc">このゲームはPC専用です。</p>
+        <p class="tx-install">
+          DMM GAME PLAYER
+          が起動しない場合は、ダウンロードボタンからダウンロードをしてください。
+        </p>
+        <ul class="box-btn">
+          <li class="start-enabled">
+            <p>インストール済みの方</p>
+            <a href="dmmgameplayer://karinrpg/cl/general" class="btn btn-start"><span>今すぐプレイ！</span></a>
+          </li>
+          <li class="start-disabled">
+            <p>インストール済みの方</p>
+            <div class="btn btn-loading"><span>処理中です･･･</span></div>
+          </li>
+          <li>
+            <p>未インストールの方</p>
+            <a href="https://accounts.dmm.com/service/login/password/=/channel=games/path=https%3A%2F%2Fpersonal.games.dmm.com%2Fprofile%2Fregist%2Fskip%3Fback_url%3Dhttps%253A%252F%252Fsite-gameplayer.dmm.com%252Fgameplayer%252Fgame%252Finstaller%252Fwin%252Fx86%252Fkarinrpg%252Fcl%252Fgeneral" target="_blank" class="btn btn-install is-win"><span>DMM GAME PLAYER<br>インストール(Windows版)</span></a>
+          </li>
+        </ul>
+        <div class="link-player">
+          <a href="https://player.games.dmm.com/" target="_blank">DMM GAME PLAYERとは？</a>
+        </div>
+        <div class="link-terms">
+          <p class="tx-terms">
+            <a href="https://terms.dmm.com/member/" target="_blank">DMM会員規約</a>と<a href="https://terms.dmm.com/onlinegame_service/" target="_blank">GAMES利用規約</a>をお読みになり、すべての内容に同意のうえ、次へ進んでください。
+          </p>
+        </div>
+        <script>
+          (function () {
+            var ua = navigator.userAgent;
+            if (
+              ua.indexOf('iPhone') > 0 ||
+              ua.indexOf('iPod') > 0 ||
+              (ua.indexOf('Android') > 0 && ua.indexOf('Mobile') > 0) ||
+              ua.indexOf('Windows Phone') > 0 ||
+              ua.indexOf('iPad') > 0
+            ) {
+              var txWindow = document.querySelector('.tx-warning--pc');
+              txWindow.setAttribute('class', 'tx-warning is-notwindow');
+              var btn = document.querySelector('.box-btn');
+              btn.setAttribute('class', 'box-btn inactive');
+              var terms = document.querySelector('.link-terms');
+              terms.setAttribute('class', 'link-terms inactive');
+            } else if (ua.toLowerCase().indexOf('win') === -1) {
+              var txWindow = document.querySelector('.tx-warning--win');
+              txWindow.setAttribute('class', 'tx-warning is-notwindow');
+              var btn = document.querySelector('.box-btn');
+              btn.setAttribute('class', 'box-btn inactive');
+              var terms = document.querySelector('.link-terms');
+              terms.setAttribute('class', 'link-terms inactive');
+            }
+
+            var iframe;
+            var timerBtnDisabled;
+            var timerInstallCheck;
+            var boxBtn = document.querySelector('.box-btn');
+            var btnStart = document.querySelector('.btn-start');
+            var urlScheme;
+
+            btnStart.addEventListener('click', startPlayer);
+
+            window.onload = addIframe;
+
+            function addIframe() {
+              iframe = document.createElement('iframe');
+              iframe.style.display = 'none';
+              document.body.appendChild(iframe);
+            }
+
+            function startPlayer(event) {
+              event.preventDefault();
+              clearTimeout(timerInstallCheck);
+              timerInstallCheck = setTimeout(function () {
+                window.removeEventListener('blur', onBlur);
+                showTx();
+              }, 5000);
+
+              window.focus();
+              window.addEventListener('blur', onBlur);
+
+              urlScheme = btnStart.getAttribute('href');
+              iframe.src = urlScheme;
+
+              boxBtn.setAttribute('class', 'box-btn is-btn-disabled');
+              clearTimeout(timerBtnDisabled);
+              timerBtnDisabled = setTimeout(function () {
+                boxBtn.setAttribute('class', 'box-btn');
+              }, 5000);
+            }
+
+            function onBlur() {
+              clearTimeout(timerInstallCheck);
+            }
+
+            function showTx() {
+              var txInstall = document.querySelector('.tx-install');
+              txInstall.setAttribute('class', 'tx-install is-notinstalled');
+              var linkPlayer = document.querySelector('.link-player');
+              linkPlayer.setAttribute('class', 'link-player is-notinstalled');
+            }
+          })();
+        </script>
+        <!--/container-->
+      </div>
+    </div>
+  
+
+<iframe style="display: none;" src="./saved_resource.html"></iframe></body></html>

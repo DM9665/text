@@ -1,0 +1,1204 @@
+!function() {
+  var config = {
+    host: 'x9.shinobi.jp',
+    clientId: '453134767',
+    admin: false,
+    mode: 'running'
+  };
+  config.pick = ({"453134767-348":{condition:{path:".*"},values:{},action:function(audienceId,values,sizzle){(function() {
+var imUid = (function() {
+  if (window.localStorage === undefined || window.localStorage === null) {
+    return null;
+  }
+  var id = window.localStorage.getItem('ninja_im_uid');
+  if (id === undefined || id === null) {
+    return null;
+  }
+  return id;
+})();
+
+var mark = function(id, optionalImUid) {
+  var url = "https://chikayo-dsp.shinobi.jp/marking?mark_id=" + id;
+  if (optionalImUid !== undefined && optionalImUid !== null) {
+    url += "&im_uid=" + optionalImUid;
+  }
+  new Image().src = url;
+};
+
+  if (/^https?:\/\/pc\-play.games.dmm.co.jp\/play\//.test(location.href)) {
+    mark('131',imUid);
+  }
+  if (/^https?:\/\/pc\-play.games.dmm.com\/play\//.test(location.href)) {
+    mark('131',imUid);
+  }
+  if (/^https?:\/\/sp\-play\.games\.dmm\.com\/play/.test(location.href)) {
+    mark('131',imUid);
+  }
+  
+})();},pickscript:function(values,sizzle){}},"453134767-352":{condition:{path:".*"},values:{},action:function(audienceId,values,sizzle){(function() {
+  var mark = function(id) {
+   (new Image()).src = "//chikayo-dsp.shinobi.jp/marking?mark_id=" + id;
+  };
+  if (/^https?:\/\/point.dmm.co.jp\/close/.test(location.href)) {
+  	mark('132');
+  }
+  if (/^https?:\/\/point.dmm.com\/close/.test(location.href)) {
+  	mark('132');
+  }
+
+  if (/^https?:\/\/www.dmm.co.jp\/digital\/-\/mylibrary\//.test(location.href)) {
+  	mark('132');
+  }
+  if (/^https?:\/\/www.dmm.com\/digital\/-\/mylibrary\//.test(location.href)) {
+  	mark('132');
+  }
+  if (/^https?:\/\/book.dmm.co.jp\/library\//.test(location.href)) {
+  	mark('132');
+  }
+  if (/^https?:\/\/book.dmm.com\/library\//.test(location.href)) {
+  	mark('132');
+  }
+  if (/^https?:\/\/www.dmm.co.jp\/dc\/-\/mylibrary\//.test(location.href)) {
+  	mark('132');
+  }
+  if (/^https?:\/\/www.dmm.co.jp\/dc\/doujin\/-\/bookmark\//.test(location.href)) {
+  	mark('132');
+  }
+})();
+},pickscript:function(values,sizzle){}},"453134767-379":{condition:{path:".*"},values:{},action:function(audienceId,values,sizzle){ var imUid = (function() {
+  if (window.localStorage === undefined || window.localStorage === null) {
+    return null;
+  }
+  var id = window.localStorage.getItem('ninja_im_uid');
+  if (id === undefined || id === null) {
+    return null;
+  }
+  return id;
+})();
+
+  var mark = function(id, optionalImUid) {
+    var url = "https://chikayo-dsp.shinobi.jp/marking?mark_id=" + id;
+    if (optionalImUid !== undefined && optionalImUid !== null) {
+      url += "&im_uid=" + optionalImUid;
+    }
+    new Image().src = url;
+  };
+
+// 全体
+mark('79',imUid);
+
+if (/^https?:\/\/games.dmm\.co\.jp\/detail/.test(location.href)) {
+  mark('201',imUid);
+}
+
+if (/^https?:\/\/games.dmm\.co\.jp\/$/.test(location.href)) {
+  mark('202');
+}
+
+//http://pc-play.games.dmm.co.jp/play/******
+//http://sp.dmm.co.jp/netgame/play/******
+
+if (/^https?:\/\/pc\-play\.games\.dmm\.com\/play/.test(location.href) ||
+  /^https:\/\/play.games.dmm.com\/game\//.test(location.href) ||
+  /^https?:\/\/sp\.dmm\.co\.jp\/netgame\/play/.test(location.href) ||
+  /^https?:\/\/sp-play\.games\.dmm\.com\/play/.test(location.href)
+) {
+  mark('215',imUid);
+  mark('305');
+  mark('360');
+}
+
+//マジカミリバースLP
+if (/^https?:\/\/www\.magicami\.jp\/rebirth_pre_regist/.test(location.href)) {
+  mark('259');
+}
+
+//マジカミリバースCV
+if (/^https?:\/\/www\.dmm\.com\/netgame\/thanks\/mgcm7xgt85.html/.test(location.href)) {
+  mark('260');
+}
+
+//site-gameplayer.dmm.com/cvlp/
+if (/^https?:\/\/site\-gameplayer\.dmm\.com\/cvlp/.test(location.href)) {
+  mark('263');
+  mark('360');
+}
+
+//www.dmm.com/netgame/app/appstore/guide.html
+//www.dmm.co.jp/netgame/app/appstore/guide.html
+if (/^http?s:\/\/www\.dmm\.com\/netgame\/app\/appstore\/guide\.html/.test(location.href) ||
+  /^http?s:\/\/www\.dmm\.co\.jp\/netgame\/app\/appstore\/guide\.html/.test(location.href)) {
+  mark('264');
+}
+
+//https://accounts.dmm.com/welcome/signup/email/apply****
+if (/^https?:\/\/accounts\.dmm\.com\/welcome\/signup\/email\/apply/.test(location.href)) {
+  mark('265');
+}
+
+//https://www.dmm.co.jp/lp/game/magicamidx/index001.html****
+if (/^https?:\/\/www\.dmm\.co\.jp\/lp\/game\/magicamidx\/index001\.html/.test(location.href)) {
+  mark('291');
+  mark('292');
+}
+
+//https://www.dmm.co.jp/netgame/feature/angelicr.html****
+if (/^https?:\/\/www\.dmm\.co\.jp\/netgame\/feature\/angelicr\.html/.test(location.href)) {
+  mark('293');
+  mark('294');
+}
+
+//https://www.dmm.co.jp/netgame/feature/meshiya-girlsx.html****
+if (/^https?:\/\/www\.dmm\.co\.jp\/netgame\/feature\/meshiya\-girlsx\.html/.test(location.href)) {
+  mark('297');
+  mark('298');
+}
+
+//https://paz-doya.jp/R****
+//https://ad.games.dmm.co.jp/pazudoyar_sp_001/index.html****
+if (/^https?:\/\/paz\-doya\.jp\/R/.test(location.href) ||
+  /^http?s:\/\/ad\.games\.dmm\.co\.jp\/pazudoyar_sp_001\/index\.html/.test(location.href)) {
+  mark('307');
+  mark('308');
+  mark('309');
+}
+
+//https://www.dmm.co.jp/netgame/feature/legeclox.html****
+if (/^https?:\/\/www\.dmm\.co\.jp\/netgame\/feature\/legeclox\.html/.test(location.href)) {
+  mark('313');
+  mark('314');
+}
+
+// https://ad.games.dmm.co.jp/angelicr_pc_001/index.html****
+// https://ad.games.dmm.co.jp/angelicr_sp_001/index.html****
+if (/^https?:\/\/ad\.games\.dmm\.co\.jp\/angelicr_pc_001\/index.html/.test(location.href) ||
+  /^https?:\/\/ad\.games\.dmm\.co\.jp\/angelicr_sp_001\/index.html/.test(location.href)) {
+  mark('315');
+  mark('316');
+}
+
+// https://ad.games.dmm.co.jp/angelicr***
+// https://games.dmm.co.jp/detail/angelicr/***
+if (/^https?:\/\/ad\.games\.dmm\.co\.jp\/angelicr/.test(location.href) ||
+  /^https?:\/\/games.dmm.co.jp\/detail\/angelicr\//.test(location.href)) {
+  mark('316');
+}
+
+
+//購入全般
+if (
+  /^https?:\/\/dlsoft\.dmm\.co\.jp\/mylibrary\//.test(location.href) ||
+  /^https?:\/\/dlsoft\.dmm\.com\/mylibrary\//.test(location.href) ||
+  /^https?:\/\/book\.dmm\.co\.jp\/library\//.test(location.href) ||
+  /^https?:\/\/book\.dmm\.com\/library\//.test(location.href) ||
+  /^https?:\/\/www\.dmm\.co\.jp\/dc\/\-\/mylibrary\//.test(location.href) ||
+  /^https?:\/\/www\.dmm\.com\/dc\/\-\/mylibrary\//.test(location.href) ||
+  /^https?:\/\/www\.dmm\.co\.jp\/digital\/\-\/mylibrary\/search\//.test(location.href) ||
+  /^https?:\/\/www\.dmm\.com\/digital\/\-\/mylibrary\/search\//.test(location.href)
+) {
+  mark('317');
+}
+
+//https://www.dmm.co.jp/digital/videoa/-/detail/=/cid=***
+if (/^https?:\/\/www\.dmm\.co\.jp\/digital\/videoa\/\-\/detail\/\=\/cid\=/.test(location.href)) {
+  mark('318');
+}
+
+
+//https://ad.games.dmm.co.jp/meshiyagirlsx_pc_001/index.html****
+//https://ad.games.dmm.co.jp/meshiyagirlsx_sp_001/index.html****
+if (/^https?:\/\/ad\.games\.dmm\.co\.jp\/meshiyagirlsx_pc_001\/index.html/.test(location.href) ||
+  /^https?:\/\/ad\.games\.dmm\.co\.jp\/meshiyagirlsx_sp_001\/index.html/.test(location.href)) {
+  mark('319');
+  mark('320');
+  mark('321');
+}
+
+//https://entry-site.minashigo-yusya.com/sp.html****
+if (/^https?:\/\/entry\-site\.minashigo\-yusya\.com\/sp\.html/.test(location.href)) {
+  mark('329');
+}
+
+//https://games.dmm.co.jp/detail/pazudoya_r****
+//https://ad.games.dmm.co.jp/pazudoyar_sp_001/index.html****
+if (/^https:\/\/games\.dmm\.co\.jp\/detail\/pazudoya_r/.test(location.href) ||
+  /^https:\/\/ad\.games\.dmm\.co\.jp\/pazudoyar_sp_001\/index\.html/.test(location.href)) {
+  mark('330');
+  mark('331');
+  mark('332');
+}
+
+//https://ad.games.dmm.co.jp/pluslinksr_pc_001/index.html****
+//https://ad.games.dmm.co.jp/pluslinksr_sp_003/index.html****
+if (/^https?:\/\/ad.games.dmm.co.jp\/pluslinksr_pc_001\/index.html/.test(location.href) ||
+  /^https?:\/\/ad.games.dmm.co.jp\/pluslinksr_sp_003\/index.html/.test(location.href)) {
+  mark('345');
+  mark('346');
+  mark('347');
+}
+
+//https://ad.games.dmm.co.jp/kamigoroshi-aria_001/index.html
+if (/^https?:\/\/ad.games.dmm.co.jp\/kamigoroshi\-aria_001\/index.html/.test(location.href)) {
+  mark('348');
+  mark('349');
+  mark('350');
+}
+
+//https://ad.games.dmm.co.jp/legeclox_pc_003/index.html
+if (/^https?:\/\/ad.games.dmm.co.jp\/legeclox_pc_003\/index.html/.test(location.href)) {
+  mark('354');
+  mark('355');
+  mark('356');
+}
+
+
+//https://www.dmm.co.jp/digital/videoa/-/list/=/article=maker/id=40071/sort=ranking/?dmmref=vrkm00380&i3_ref=detail&i3_ord=1&i3_pst=info_maker
+//https://www.dmm.co.jp/digital/videoa/-/detail/=/cid=vrkm00408/?utm_medium=dmm_affiliate&utm_source=kmp-001
+//https://www.dmm.co.jp/digital/videoa/-/detail/=/cid=vrkm00403/?utm_medium=dmm_affiliate&utm_source=kmp-001
+//https://www.dmm.co.jp/digital/videoa/-/detail/=/cid=vrkm00401/?utm_medium=dmm_affiliate&utm_source=kmp-001
+//https://www.dmm.co.jp/digital/videoa/-/detail/=/cid=vrkm00380/?utm_medium=dmm_affiliate&utm_source=kmp-001
+//https://www.dmm.co.jp/mono/dvd/-/detail/=/cid=mkmp429/?utm_medium=dmm_affiliate&utm_source=kmp-001
+//https://www.dmm.co.jp/mono/dvd/-/detail/=/cid=real784/?utm_medium=dmm_affiliate&utm_source=kmp-001
+//https://www.dmm.co.jp/mono/dvd/-/detail/=/cid=mdbk212/?utm_medium=dmm_affiliate&utm_source=kmp-001
+if (/^https?:\/\/www.dmm.co.jp\/digital\/videoa\/\-\/list\/\=\/article\=maker\/id\=40071\/sort\=ranking\/\?dmmref\=vrkm00380&i3_ref\=detail&i3_ord\=1&i3_pst\=info_maker/.test(location.href) ||
+  /^https:\/\/www.dmm.co.jp\/digital\/videoa\/\-\/detail\/\=\/cid\=vrkm00408\/\?utm_medium\=dmm_affiliate&utm_source\=kmp-001/.test(location.href) ||
+  /^https:\/\/www.dmm.co.jp\/digital\/videoa\/\-\/detail\/\=\/cid\=vrkm00403\/\?utm_medium\=dmm_affiliate&utm_source\=kmp-001/.test(location.href) ||
+  /^https:\/\/www.dmm.co.jp\/digital\/videoa\/\-\/detail\/\=\/cid\=vrkm00401\/\?utm_medium\=dmm_affiliate&utm_source\=kmp-001/.test(location.href) ||
+  /^https:\/\/www.dmm.co.jp\/digital\/videoa\/\-\/detail\/\=\/cid\=vrkm00380\/\?utm_medium\=dmm_affiliate&utm_source\=kmp-001/.test(location.href) ||
+  /^https:\/\/www.dmm.co.jp\/mono\/dvd\/\-\/detail\/\=\/cid\=mkmp429\/\?utm_medium\=dmm_affiliate&utm_source\=kmp-001/.test(location.href) ||
+  /^https:\/\/www.dmm.co.jp\/mono\/dvd\/\-\/detail\/\=\/cid\=real784\/\?utm_medium\=dmm_affiliate&utm_source\=kmp-001/.test(location.href) ||
+  /^https:\/\/www.dmm.co.jp\/mono\/dvd\/\-\/detail\/\=\/cid\=mdbk212\/\?utm_medium\=dmm_affiliate&utm_source\=kmp-001/.test(location.href)
+) {
+  mark('359');
+}
+
+if (/^https?:\/\/ad.games.dmm.co.jp\/taimaninrpgx_pc_001\/index.html/.test(location.href)) {
+  mark('363');
+  mark('364');
+}
+
+//https://world-actor-tsw.jp/r18****
+if (/^https?:\/\/world\-actor\-tsw.jp\/r18/.test(location.href)) {
+  mark('365');
+  mark('366');
+}
+
+//https://ad.games.dmm.co.jp/kamigoroshi-aria_002/index.html****
+if (/^https?:\/\/ad.games.dmm.co.jp\/kamigoroshi\-aria_002\/index.html/.test(location.href)) {
+  mark('370');
+  mark('371');
+}
+
+//https://ad.games.dmm.co.jp/ayarabux_pc_001/index.html****
+if (/^https?:\/\/ad.games.dmm.co.jp\/ayarabux_pc_001\/index.html/.test(location.href)) {
+  mark('374');
+  mark('375');
+}
+
+//https://pc-play.games.dmm.co.jp/play/legeclox/****
+if (/^https?:\/\/pc\-play.games.dmm.co.jp\/play\/legeclox/.test(location.href)) {
+  mark('376');
+  mark('377');
+}
+
+//https://ad.games.dmm.co.jp/minashigox_pc_001/index.html****
+if (/^https?:\/\/ad.games.dmm.co.jp\/minashigox_pc_001\/index.html/.test(location.href)) {
+  mark('428');
+  mark('429');
+}
+
+
+// https://ad.games.dmm.co.jp/escalationheroines_pc_001/index.html****
+if (/^https?:\/\/ad.games.dmm.co.jp\/escalationheroines_pc_001\/index.html/.test(location.href)) {
+  mark('426');
+  mark('427');
+}
+
+//https://ad.games.dmm.co.jp/worldactor_x_001/index.html****
+if (/^https?:\/\/ad.games.dmm.co.jp\/worldactor_x_001\/index.html/.test(location.href)) {
+  mark('432');
+  mark('433');
+}
+
+
+//https://pc-play.games.dmm.com/play/flower/****
+//https://pc-play.games.dmm.co.jp/play/flower-x/****
+//http://sp-play.games.dmm.com/play/flower_sp/****
+//http://sp-play.games.dmm.co.jp/play/flower-x_sp/****
+
+if (/^https?:\/\/pc\-play.games.dmm.com\/play\/flower/.test(location.href) ||
+  /^https?:\/\/pc\-play.games.dmm.co.jp\/play\/flower-x/.test(location.href) ||
+  /^https?:\/\/sp\-play.games.dmm.com\/play\/flower_sp/.test(location.href) ||
+  /^https?:\/\/sp\-play.games.dmm.com\/play\/flower-x_sp/.test(location.href)
+) {
+  mark('435');
+}
+
+//https://games.dmm.co.jp/detail/sfgirls/****
+if (/^https?:\/\/games.dmm.co.jp\/detail\/sfgirls/.test(location.href)) {
+  mark('438');
+  mark('439');
+}
+
+//https://monmusu-td.jp/x****
+if (/^https:\/\/monmusu\-td.jp\/x/.test(location.href)) {
+  mark('436');
+  mark('437');
+}
+
+//https://games.dmm.co.jp/detail/gyakuoudensetu/
+if (/^https:\/\/games.dmm.co.jp\/detail\/gyakuoudensetu/.test(location.href)) {
+  mark('440');
+  mark('441');
+}
+
+//https://www.dmm.co.jp/netgame/feature/crimson_youmataisen_x.html
+//https://ad.games.dmm.co.jp/crimson_youmataisen_pre/index.html
+if (/^https?:\/\/www.dmm.co.jp\/netgame\/feature\/crimson_youmataisen_x.html/.test(location.href) ||
+  /^https?:\/\/ad.games.dmm.co.jp\/crimson_youmataisen_pre\/index.html/.test(location.href)
+) {
+  mark('445');
+  mark('446');
+}
+
+//https://ad.games.dmm.co.jp/tenkeiprdx_x_001/index.html****
+if (/^https:\/\/ad.games.dmm.co.jp\/tenkeiprdx_x_001\/index.html/.test(location.href)) {
+  mark('495');
+  mark('496');
+}
+
+//https://ad.games.dmm.co.jp/crimson_youmataisenx_001/index.html
+if (/^https:\/\/ad.games.dmm.co.jp\/crimson_youmataisenx_001\/index.html/.test(location.href)) {
+  mark('497');
+  mark('498');
+}
+
+//https://games.dmm.co.jp/detail/sugarconflict_x/
+if (/^https:\/\/games.dmm.co.jp\/detail\/sugarconflict_x/.test(location.href)) {
+  mark('499');
+  mark('500');
+}
+
+//https://ad.games.dmm.co.jp/grisaiax_001/index.html
+if (/^https:\/\/ad.games.dmm.co.jp\/grisaiax_001\/index.html/.test(location.href)) {
+  mark('501');
+  mark('502');
+}
+
+//https://ad.games.dmm.co.jp/monmusutdx_001/index.html
+if (/^https:\/\/ad.games.dmm.co.jp\/monmusutdx_001\/index.html/.test(location.href)) {
+  mark('503');
+  mark('504');
+}
+
+//https://ad.games.dmm.co.jp/senpuri_sp_001/index.html
+if (/^https:\/\/ad.games.dmm.co.jp\/senpuri_sp_001\/index.html/.test(location.href)) {
+  mark('513');
+  mark('514');
+}
+
+//https://ad.games.dmm.co.jp/grisaiax_003/index.html
+if (/^https:\/\/ad.games.dmm.co.jp\/grisaiax_003\/index.html/.test(location.href)) {
+  mark('515');
+  mark('516');
+}
+
+//https://pc-play.games.dmm.co.jp/play/angelicr/***
+//https://sp-play.games.dmm.co.jp/play/angelicr/***
+if (/^https:\/\/pc\-play.games.dmm.co.jp\/play\/angelicr/.test(location.href) || /^https:\/\/sp\-play.games.dmm.co.jp\/play\/angelicr/.test(location.href)
+) {
+  mark('538');
+}
+
+//https://ad.games.dmm.co.jp/oenshinshix****
+//https://games.dmm.co.jp/detail/oenshinshix/****
+if (/^https:\/\/ad.games.dmm.co.jp\/oenshinshix/.test(location.href) || /^https:\/\/games.dmm.co.jp\/detail\/oenshinshix/.test(location.href)
+) {
+  mark('539');
+}
+
+//https://pc-play.games.dmm.co.jp/play/oenshinshix/***
+//https://sp-play.games.dmm.co.jp/play/oenshinshix_sp/***
+if (/^https:\/\/pc\-play.games.dmm.co.jp\/play\/oenshinshix/.test(location.href) || /^https:\/\/sp\-play.games.dmm.co.jp\/play\/oenshinshix_sp/.test(location.href)
+) {
+  mark('251');
+}
+
+//https://ad.games.dmm.co.jp/oenshinshix****
+//https://games.dmm.co.jp/detail/oenshinshix/****
+if (/^https:\/\/ad.games.dmm.co.jp\/oenshinshix/.test(location.href) || /^https:\/\/games.dmm.co.jp\/detail\/oenshinshix/.test(location.href)
+) {
+  mark('599');
+}
+
+//https://ad.games.dmm.co.jp/angelicr****
+//https://games.dmm.co.jp/detail/angelicr/****
+if (/^https:\/\/ad.games.dmm.co.jp\/angelicr/.test(location.href) || /^https:\/\/games.dmm.co.jp\/detail\/angelicr/.test(location.href)
+) {
+  mark('600');
+}
+
+//https://ad.games.dmm.co.jp/kamipror****
+//https://games.dmm.co.jp/detail/kamipror/****
+if (/^https:\/\/ad.games.dmm.co.jp\/kamipror/.test(location.href) || /^https:\/\/games.dmm.co.jp\/detail\/kamipror/.test(location.href)
+) {
+  mark('601');
+  mark('602');
+}
+
+//https://ad.games.dmm.co.jp/deeponer****
+//https://games.dmm.co.jp/detail/deeponer/****
+if (/^https:\/\/ad.games.dmm.co.jp\/deeponer/.test(location.href) || /^https:\/\/games.dmm.co.jp\/detail\/deeponer/.test(location.href)
+) {
+  mark('605');
+  mark('606');
+}
+
+//https://ad.games.dmm.co.jp/frufulr****
+//https://games.dmm.co.jp/detail/fruful_r/****
+if (/^https:\/\/ad.games.dmm.co.jp\/frufulr/.test(location.href) || /^https:\/\/games.dmm.co.jp\/detail\/fruful_r/.test(location.href)
+) {
+  mark('612');
+  mark('613');
+}
+
+//https://ad.games.dmm.co.jp/hisaku****
+//https://games.dmm.co.jp/detail/hisaku/***
+if (/^https:\/\/ad.games.dmm.co.jp\/hisaku/.test(location.href) || /^https:\/\/games.dmm.co.jp\/detail\/hisaku/.test(location.href)
+) {
+  mark('620');
+  mark('621');
+}
+
+
+//https://pc-play.games.dmm.com/play/MistTrainGirls/****
+//https://pc-play.games.dmm.co.jp/play/MistTrainGirlsX/****
+//https://sp-play.games.dmm.com/play/MistTrainGirls_sp/****
+//https://sp-play.games.dmm.co.jp/play/MistTrainGirlsX_sp/****
+
+if (/^https?:\/\/pc\-play.games.dmm.com\/play\/MistTrainGirls/.test(location.href) ||
+  /^https?:\/\/pc\-play.games.dmm.co.jp\/play\/MistTrainGirlsX/.test(location.href) ||
+  /^https?:\/\/sp\-play.games.dmm.com\/play\/MistTrainGirls_sp/.test(location.href) ||
+  /^https?:\/\/sp\-play.games.dmm.com\/play\/MistTrainGirlsX_sp/.test(location.href)
+) {
+  mark('622');
+}
+
+//https://ad.games.dmm.co.jp/jeweprirex****
+//https://games.dmm.co.jp/detail/jeweprirex***
+if (/^https:\/\/ad.games.dmm.co.jp\/jeweprirex/.test(location.href) || /^https:\/\/games.dmm.co.jp\/detail\/jeweprirex/.test(location.href)
+) {
+  mark('627');
+  mark('628');
+}
+
+//https://ad.games.dmm.co.jp/gouketsu_r_sp****
+//https://games.dmm.co.jp/detail/gouketsu_r_sp/****
+if (/^https:\/\/ad.games.dmm.co.jp\/gouketsu_r_sp/.test(location.href) || /^https:\/\/games.dmm.co.jp\/detail\/gouketsu_r_sp/.test(location.href)
+) {
+  mark('629');
+  mark('630');
+}
+
+//https://ad.games.dmm.co.jp/misttraingirlsx****
+//https://games.dmm.co.jp/detail/MistTrainGirlsX***
+if (/^https:\/\/ad.games.dmm.co.jp\/misttraingirlsx/.test(location.href) || /^https:\/\/games.dmm.co.jp\/detail\/MistTrainGirlsX/.test(location.href)
+) {
+  mark('631');
+  mark('632');
+}
+
+//https://ad.games.dmm.co.jp/gouketsu_r01/****
+if (/^https:\/\/ad.games.dmm.co.jp\/gouketsu_r01/.test(location.href)) {
+  mark('629');
+  mark('630');
+}
+
+//https://games.dmm.co.jp/detail/saiminisekai****
+//https://games.dmm.co.jp/detail/saiminisekai_a****
+//https://ad.games.dmm.co.jp/saiminisekai_r01****
+//https://ad.games.dmm.co.jp/saiminisekai_gs_r01****
+if (/^https?:\/\/games.dmm.co.jp\/detail\/saiminisekai/.test(location.href) ||
+  /^https?:\/\/games.dmm.co.jp\/detail\/saiminisekai_a/.test(location.href) ||
+  /^https?:\/\/ad.games.dmm.co.jp\/saiminisekai_r01/.test(location.href) ||
+  /^https?:\/\/ad.games.dmm.co.jp\/saiminisekai_gs_r01/.test(location.href)
+) {
+  mark('633');
+  mark('634');
+}
+
+
+//https://ad.games.dmm.co.jp/project_dk_r****
+//https://games.dmm.co.jp/detail/project_dkx/****
+if (/^https:\/\/ad.games.dmm.co.jp\/project_dk_r/.test(location.href) || /^https:\/\/games.dmm.co.jp\/detail\/project_dkx/.test(location.href)
+) {
+  mark('636');
+  mark('637');
+}
+
+//https://www.dmm.co.jp/netgame/feature/isekaiyusha_r.html****
+//https://ad.games.dmm.co.jp/isekaiyushar_r****
+//https://games.dmm.co.jp/detail/isekaiyusha_r/****
+if (/^https:\/\/www.dmm.co.jp\/netgame\/feature\/isekaiyusha_r.html/.test(location.href) ||
+  /^https?:\/\/ad.games.dmm.co.jp\/isekaiyushar_r/.test(location.href) ||
+  /^https?:\/\/games.dmm.co.jp\/detail\/isekaiyusha_r/.test(location.href)
+) {
+  mark('638');
+  mark('639');
+}
+
+//https://dmg.riseoferos.com****
+//https://ad.games.dmm.co.jp/riseoferos_r01****
+if (/^https?:\/\/dmg.riseoferos.com/.test(location.href) ||
+  /^https?:\/\/ad.games.dmm.co.jp\/riseoferos_r01/.test(location.href)
+) {
+  mark('641');
+  mark('642');
+}
+
+//https://ad.games.dmm.co.jp/hyakkaden_r****
+//https://www.dmm.co.jp/netgame/feature/hyakkadenr.html****
+if (/^https?:\/\/ad.games.dmm.co.jp\/hyakkaden_r/.test(location.href) ||
+  /^https?:\/\/www.dmm.co.jp\/netgame\/feature\/hyakkadenr.html/.test(location.href)
+) {
+  mark('643');
+  mark('644');
+}
+
+//https://ad.games.dmm.co.jp/meshiyagirlsx_r04****
+//https://www.dmm.co.jp/netgame/feature/meshiya-girlsx.html****
+if (/^https?:\/\/ad.games.dmm.co.jp\/meshiyagirlsx_r04/.test(location.href) ||
+  /^https?:\/\/www.dmm.co.jp\/netgame\/feature\/meshiya-girlsx.html/.test(location.href)
+) {
+  mark('645');
+  mark('646');
+}
+
+
+//https://ad.games.dmm.co.jp/tenmusu_r01****
+//https://games.dmm.co.jp/detail/tenmusu/****
+if (/^https?:\/\/ad.games.dmm.co.jp\/tenmusu_r01/.test(location.href) ||
+  /^https?:\/\/games.dmm.co.jp\/detail\/tenmusu/.test(location.href)
+) {
+  mark('647');
+  mark('648');
+}
+
+//https://ad.games.dmm.co.jp/aigis_r****
+//https://games.dmm.co.jp/detail/aigis/****
+if (/^https?:\/\/ad.games.dmm.co.jp\/aigis_r/.test(location.href) ||
+  /^https?:\/\/games.dmm.co.jp\/detail\/aigis/.test(location.href)
+) {
+  mark('650');
+  mark('651');
+}
+
+
+//https://games.dmm.co.jp/detail/hyakkadenr/****
+if (/^https:\/\/games.dmm.co.jp\/detail\/hyakkadenr/.test(location.href)) {
+  mark('643');
+  mark('644');
+}
+
+if (/^https?:\/\/ad.games.dmm.co.jp\/alliancesagesr_r/.test(location.href) ||
+  /^https?:\/\/games.dmm.co.jp\/detail\/alliancesagesr/.test(location.href)
+) {
+  mark('652');
+  mark('653');
+}
+
+//https://ad.games.dmm.co.jp/meshiyagirlsx_r****
+//https://games.dmm.co.jp/detail/meshiya-girlsx/****
+if (/^https?:\/\/ad.games.dmm.co.jp\/meshiyagirlsx_r/.test(location.href) ||
+  /^https?:\/\/games.dmm.co.jp\/detail\/meshiya\-girlsx/.test(location.href)
+) {
+  mark('645');
+  mark('646');
+}
+
+// https://ad.games.dmm.co.jp/princessempirer_r****
+// https://games.dmm.co.jp/detail/princessempirer/****
+if (/^https?:\/\/ad.games.dmm.co.jp\/princessempirer_r/.test(location.href) ||
+  /^https?:\/\/games.dmm.co.jp\/detail\/princessempirer/.test(location.href)) {
+  mark('654');
+  mark('655');
+}
+
+// https://ad.games.dmm.co.jp/ginkouman_gekokujou_r****
+// https://games.dmm.co.jp/detail/ginkouman_gekokujou/****
+if (/^https?:\/\/ad.games.dmm.co.jp\/ginkouman_gekokujou_r/.test(location.href) ||
+  /^https?:\/\/games.dmm.co.jp\/detail\/ginkouman_gekokujou/.test(location.href)) {
+  mark('657');
+  mark('658');
+}
+
+// https://ad.games.dmm.co.jp/perigeenewmoon_r****
+// https://games.dmm.co.jp/detail/perigeenewmoon/****
+if (/^https?:\/\/ad.games.dmm.co.jp\/perigeenewmoon_r/.test(location.href) ||
+  /^https?:\/\/games.dmm.co.jp\/detail\/perigeenewmoon/.test(location.href)) {
+  mark('659');
+  mark('660');
+}
+
+// https://ad.games.dmm.co.jp/cravesagax_r****
+if (/^https:\/\/ad.games.dmm.co.jp\/cravesagax_r/.test(location.href)) {
+  mark('661');
+  mark('662');
+}
+
+// https://ad.games.dmm.co.jp/selectkanojyo_r****
+if (/^https:\/\/ad.games.dmm.co.jp\/selectkanojyo_r/.test(location.href)) {
+  mark('663');
+  mark('664');
+}
+
+// https://ad.games.dmm.co.jp/tribalheroesx_r****
+// https://games.dmm.co.jp/detail/tribalheroesx****
+if (/^https:\/\/ad.games.dmm.co.jp\/tribalheroesx_r/.test(location.href) || /^https:\/\/games.dmm.co.jp\/detail\/tribalheroesx/.test(location.href)) {
+  mark('665');
+  mark('666');
+}
+
+// https://sp-play.games.dmm.co.jp/play/kamipror/****
+if (/^https:\/\/sp\-play.games.dmm.co.jp\/play\/kamipror\//.test(location.href)) {
+  mark('674');
+}
+
+// https://ad.games.dmm.co.jp/cravesagax_gs_r****
+// https://games.dmm.co.jp/detail/cravesagax****"
+if (/^https:\/\/ad.games.dmm.co.jp\/cravesagax_gs_r/.test(location.href) || /^https:\/\/games.dmm.co.jp\/detail\/cravesagax/.test(location.href)) {
+  mark('661');
+  mark('662');
+}
+
+
+// https://ad.games.dmm.co.jp/devilcarnival_r****
+// https://games.dmm.co.jp/detail/devilcarnival****
+if (/^https:\/\/ad.games.dmm.co.jp\/devilcarnival_r/.test(location.href) || /^https:\/\/games.dmm.co.jp\/detail\/devilcarnival/.test(location.href)) {
+  mark('700');
+  mark('701');
+}
+
+//https://games.dmm.co.jp/detail/minashigo_x****
+//https://ad.games.dmm.co.jp/minashigox_r****
+if (/^https:\/\/ad.games.dmm.co.jp\/minashigox_r/.test(location.href) || /^https:\/\/games.dmm.co.jp\/detail\/minashigo_x/.test(location.href)) {
+  mark('428');
+  mark('429');
+}
+
+//https://ad.games.dmm.co.jp/sirokurosangokusi_r****
+//https://www.dmm.co.jp/netgame/feature/sirokurosangokusir.html****
+if (/^https:\/\/ad.games.dmm.co.jp\/sirokurosangokusi_r/.test(location.href) || /^https:\/\/www.dmm.co.jp\/netgame\/feature\/sirokurosangokusir.html/.test(location.href)) {
+  mark('704');
+  mark('705');
+}
+
+//https://ad.games.dmm.co.jp/shangri_la_r****
+//https://games.dmm.co.jp/detail/shangri_la_x****
+if (/^https:\/\/ad.games.dmm.co.jp\/shangri_la_r/.test(location.href) || /^https:\/\/games.dmm.co.jp\/detail\/shangri_la_x/.test(location.href)) {
+  mark('706');
+  mark('707');
+}
+
+//https://ad.games.dmm.co.jp/wagahimeclimaxx_r****
+//https://www.dmm.co.jp/netgame/feature/wagahimeclimax_x.html****
+if (/^https:\/\/ad.games.dmm.co.jp\/wagahimeclimaxx_r/.test(location.href) || /^https:\/\/www.dmm.co.jp\/netgame\/feature\/wagahimeclimax_x.html/.test(location.href)) {
+  mark('708');
+  mark('709');
+}
+
+//https://ad.games.dmm.co.jp/twinklestarknights_r****
+//https://games.dmm.co.jp/detail/twinklestarknightsx****
+if (/^https:\/\/ad.games.dmm.co.jp\/twinklestarknights_r/.test(location.href) || /^https:\/\/games.dmm.co.jp\/detail\/twinklestarknightsx/.test(location.href)) {
+  mark('710');
+  mark('711');
+}
+
+//https://ad.games.dmm.co.jp/haremoftokyo_r****
+//https://www.dmm.co.jp/netgame/feature/haremoftokyo_x.html****
+if (/^https:\/\/ad.games.dmm.co.jp\/haremoftokyo_r/.test(location.href) || /^https:\/\/www.dmm.co.jp\/netgame\/feature\/haremoftokyo_x.html/.test(location.href)) {
+  mark('713');
+  mark('714');
+}
+
+//https://sp-play.games.dmm.com/play/sweethomemaid/****
+if (/^https:\/\/sp-play\.games\.dmm\.com\/play\/sweethomemaid\/(.*)$/.test(location.href) ) {
+  mark('758');
+  mark('759');
+}
+
+//https://sp-play.games.dmm.com/play/haremoftokyo/****
+if (/^https:\/\/sp-play\.games\.dmm\.com\/play\/haremoftokyo\/(.*)$/.test(location.href) ) {
+  mark('756');
+  mark('757');
+}
+
+
+{
+  const href = window.location.href;
+
+  [
+    // Example
+    // [
+    //   ["URL_A", "URL_B"],
+    //   ["MARK_ID_1", "MARK_ID_2"],
+    // ],
+
+    // https://ad.games.dmm.co.jp/inyouchu_r****
+    // https://games.dmm.co.jp/detail/inyouchu-kin_sp****
+    [
+      ["https://ad.games.dmm.co.jp/inyouchu_r", "https://games.dmm.co.jp/detail/inyouchu-kin_sp"],
+      ["715", "716"],
+    ],
+
+    // https://ad.games.dmm.co.jp/relicfantasiax_r****
+    // https://games.dmm.co.jp/detail/relicfantasia_x****
+    [
+      ["https://ad.games.dmm.co.jp/relicfantasiax_r", "https://games.dmm.co.jp/detail/relicfantasia_x"],
+      ["717", "718"],
+    ],
+    // https://ad.games.dmm.co.jp/sengokuhadououpai_r****
+    // https://games.dmm.co.jp/detail/sengokuhadououpai****
+    [
+      ["https://ad.games.dmm.co.jp/sengokuhadououpai_r", "https://games.dmm.co.jp/detail/sengokuhadououpai"],
+      ["730", "731"],
+    ],
+    // https://www.dmm.co.jp/netgame/feature/kyonyufantasyburstx.html****
+    // https://ad.games.dmm.co.jp/kyonyufantasyburstx_r01/index.html****
+    [
+      ["https://www.dmm.co.jp/netgame/feature/kyonyufantasyburstx.html","https://ad.games.dmm.co.jp/kyonyufantasyburstx_r01/index.html"],
+      ["732", "733"],
+    ],
+    // https://ad.games.dmm.co.jp/armsarmouryr_r****
+    // https://www.dmm.co.jp/netgame/feature/armsarmouryr.html****
+    [
+      ["https://ad.games.dmm.co.jp/armsarmouryr_r","https://www.dmm.co.jp/netgame/feature/armsarmouryr.html"],
+      ["734", "735"],
+    ],
+    // https://ad.games.dmm.co.jp/bladol_r****
+    // https://games.dmm.co.jp/detail/bladol****
+    [
+      ["https://ad.games.dmm.co.jp/bladol_r","https://games.dmm.co.jp/detail/bladol"],
+      ["736", "737"],
+    ],
+    // https://ad.games.dmm.co.jp/girlscreation_r****
+    [
+      ["https://ad.games.dmm.co.jp/girlscreation_r"],
+      ["738", "739"],
+    ],
+    // https://ad.games.dmm.co.jp/bestfan_r****
+    // https://games.dmm.co.jp/detail/bestfan****
+    [
+      ["https://ad.games.dmm.co.jp/bestfan_r","https://games.dmm.co.jp/detail/bestfan"],
+      ["740", "741"],
+    ],
+    // https://games.dmm.co.jp/detail/armsarmouryr****
+    // https://ad.games.dmm.co.jp/armsarmouryr_r****
+    [
+      ["https://ad.games.dmm.co.jp/armsarmouryr_r","https://games.dmm.co.jp/detail/armsarmouryr"],
+      ["742", "743"],
+    ],
+    // https://ad.games.dmm.co.jp/darakugear_r****
+    [
+      ["https://ad.games.dmm.co.jp/darakugear_r"],
+      ["744", "745"],
+    ],
+    // https://ad.games.dmm.co.jp/sweethomemaid_r****
+    // https://www.dmm.co.jp/netgame/feature/sweethomemaid_r****
+    [
+      ["https://ad.games.dmm.co.jp/sweethomemaid_r","https://www.dmm.co.jp/netgame/feature/sweethomemaid_r"],
+      ["746", "747"],
+    ],
+    // https://ad.games.dmm.co.jp/girlscreation_r****
+    // https://games.dmm.co.jp/detail/girlscreationr****
+    [
+      ["https://ad.games.dmm.co.jp/girlscreation_r","https://games.dmm.co.jp/detail/girlscreationr"],
+      ["738", "739"],
+    ],
+    // https://ad.games.dmm.co.jp/sweethomemaid_r****
+    // https://games.dmm.co.jp/detail/sweethomemaid_r****
+    [
+      ["https://ad.games.dmm.co.jp/sweethomemaid_r","https://games.dmm.co.jp/detail/sweethomemaid_r"],
+      ["746", "747"],
+    ],
+    // https://games.dmm.co.jp/detail/sweethomemaid_r****
+    [
+      ["https://games.dmm.co.jp/detail/sweethomemaid_r"],
+      ["752", "753"],
+    ],
+    // https://games.dmm.co.jp/detail/haremoftokyo_x****
+    [
+      ["https://games.dmm.co.jp/detail/haremoftokyo_x"],
+      ["754", "755"],
+    ],
+    // https://sp-play.games.dmm.co.jp/play/sweethomemaid_r/****
+    [
+      ["https://sp-play.games.dmm.co.jp/play/sweethomemaid_r"],
+      ["758", "759"],
+    ],
+    // https://sp-play.games.dmm.co.jp/play/haremoftokyo_x/****
+    [
+      ["https://sp-play.games.dmm.co.jp/play/haremoftokyo_x"],
+      ["756", "757"],
+    ],
+    // https://ad.games.dmm.co.jp/saint-reincarnation_r****
+    // https://games.dmm.co.jp/detail/saint-reincarnation****
+    [
+      ["https://ad.games.dmm.co.jp/saint-reincarnation_r","https://games.dmm.co.jp/detail/saint-reincarnation"],
+      ["760", "761"],
+    ],
+    // https://sp-play.games.dmm.co.jp/play/sweethomemaid_r/****
+    [
+      ["https://sp-play.games.dmm.co.jp/play/sweethomemaid_r/"],
+      ["762", "763"],
+    ],
+    // https://sp-play.games.dmm.co.jp/play/haremoftokyo_x/****
+    [
+      ["https://sp-play.games.dmm.co.jp/play/haremoftokyo_x/"],
+      ["764", "765"],
+    ],
+    // https://sp-play.games.dmm.com/play/sweethomemaid/****
+    [
+      ["https://sp-play.games.dmm.com/play/sweethomemaid/"],
+      ["766", "767"],
+    ],
+    // https://sp-play.games.dmm.com/play/haremoftokyo/****
+    [
+      ["https://sp-play.games.dmm.com/play/haremoftokyo/"],
+      ["768", "769"],
+    ],
+    // https://ad.games.dmm.co.jp/sangoku_palette_r****
+    // https://games.dmm.co.jp/detail/sangoku_palette_r****
+    [
+      ["https://ad.games.dmm.co.jp/sangoku_palette_r","https://games.dmm.co.jp/detail/sangoku_palette_r"],
+      ["781"],
+    ],
+    // https://play.games.dmm.co.jp/game/
+    [
+      ["https://play.games.dmm.co.jp/game/"],
+      ["249", "266", "616", "617", "618", "619"],
+    ],
+    // https://games.dmm.com/store/thanks
+    // https://games.dmm.co.jp/store/thanks
+    [
+      ["https://games.dmm.com/store/thanks","https://games.dmm.co.jp/store/thanks"],
+      ["264"],
+    ],
+    // http://personal.games.dmm.co.jp/my-games/
+    // http://personal.games.dmm.com/my-games/
+    // https://library.games.dmm.co.jp/
+    // https://library.games.dmm.com/
+    [
+      [
+        "http://personal.games.dmm.co.jp/my-games/",
+        "http://personal.games.dmm.com/my-games/",
+        "https://library.games.dmm.co.jp/",
+        "https://library.games.dmm.com/",
+      ],
+      ["850"],
+    ],
+    // https://site-gameplayer.dmm.com/cvlp
+    // https://site-gameplayer.dmm.co.jp/cvlp
+    [
+      ["https://site-gameplayer.dmm.com/cvlp","https://site-gameplayer.dmm.co.jp/cvlp"],
+      ["851"],
+    ],
+    // https://play.games.dmm.com/game/flower
+    // https://play.games.dmm.co.jp/game/flower-x
+    [
+      ["https://play.games.dmm.com/game/flower","https://play.games.dmm.co.jp/game/flower-x"],
+      ["435"],
+    ],
+  ]
+    .filter(([patterns, _]) => patterns.some(pattern => href.startsWith(pattern)))
+    .flatMap(([_, markIds]) => markIds)
+    .forEach(markId => mark(markId,imUid));
+}
+
+
+},pickscript:function(values,sizzle){}},"453134767-405":{condition:{path:".*"},values:{},action:function(audienceId,values,sizzle){var imUid = (function() {
+  if (window.localStorage === undefined || window.localStorage === null) {
+    return null;
+  }
+  var id = window.localStorage.getItem('ninja_im_uid');
+  if (id === undefined || id === null) {
+    return null;
+  }
+  return id;
+})();
+
+var mark = function(id, optionalImUid) {
+  var url = "https://chikayo-dsp.shinobi.jp/marking?mark_id=" + id;
+  if (optionalImUid !== undefined && optionalImUid !== null) {
+    url += "&im_uid=" + optionalImUid;
+  }
+  new Image().src = url;
+};
+
+
+//マジカミ
+//http://pc-play.games.dmm.co.jp/play/magicami_dx/
+//http://sp-play.games.dmm.co.jp/play/magicami_dx/
+if (/^https?:\/\/pc-play\.games\.dmm\.co\.jp\/play\/magicami_dx/.test(location.href) ||
+/^https?:\/\/sp-play\.games\.dmm\.co\.jp\/play\/magicami_dx/.test(location.href)
+) {
+    mark('85');
+}
+
+//英雄*戦姫WWX
+//http://pc-play.games.dmm.co.jp/play/eiyuwwx/
+//http://sp-play.games.dmm.co.jp/play/eiyuwwx/
+if (/^https?:\/\/pc-play\.games\.dmm\.co\.jp\/play\/eiyuwwx/.test(location.href) ||
+/^https?:\/\/sp-play\.games\.dmm\.co\.jp\/play\/eiyuwwx/.test(location.href)
+) {
+    mark('222');
+}
+
+//要塞少女
+//http://pc-play.games.dmm.co.jp/play/fortressx/
+//http://sp-play.games.dmm.co.jp/play/fortressx/
+if (/^https?:\/\/pc-play\.games\.dmm\.co\.jp\/play\/fortressx/.test(location.href) ||
+/^https?:\/\/sp-play\.games\.dmm\.co\.jp\/play\/fortressx/.test(location.href)
+) {
+    mark('223');
+}
+
+//ジェミニシード
+//http://pc-play.games.dmm.co.jp/play/geminix/
+//http://sp-play.games.dmm.co.jp/play/geminix/
+if (/^https?:\/\/pc-play\.games\.dmm\.co\.jp\/play\/geminix/.test(location.href) ||
+/^https?:\/\/sp-play\.games\.dmm\.co\.jp\/play\/geminix/.test(location.href)
+) {
+    mark('224');
+}
+
+//電脳天使ジブリール
+//http://pc-play.games.dmm.co.jp/play/djibrilex/
+//http://sp-play.games.dmm.co.jp/play/djibrilex/
+if (/^https?:\/\/pc-play\.games\.dmm\.co\.jp\/play\/djibrilex/.test(location.href) ||
+/^https?:\/\/sp-play\.games\.dmm\.co\.jp\/play\/djibrilex/.test(location.href)
+) {
+    mark('225');
+}
+
+
+//まほろば妖女奇譚~X指定~
+//http://pc-play.games.dmm.co.jp/play/mahoroba_x/
+//http://sp-play.games.dmm.co.jp/play/mahoroba_x/
+if (/^https?:\/\/pc-play\.games\.dmm\.co\.jp\/play\/mahoroba_x/.test(location.href) ||
+/^https?:\/\/sp-play\.games\.dmm\.co\.jp\/play\/mahoroba_x/.test(location.href)
+) {
+    mark('226');
+}
+
+//巨神と誓女
+//http://pc-play.games.dmm.co.jp/play/kyoshintoseijyo_r/
+//http://sp-play.games.dmm.co.jp/play/kyoshintoseijyo_r/
+if (/^https?:\/\/pc-play\.games\.dmm\.co\.jp\/play\/kyoshintoseijyo_r/.test(location.href) ||
+/^https?:\/\/sp-play\.games\.dmm\.co\.jp\/play\/kyoshintoseijyo_r/.test(location.href)
+) {
+    mark('227');
+}
+
+//ミストトレインガールズ
+//http://pc-play.games.dmm.co.jp/play/MistTrainGirlsX/
+//http://sp-play.games.dmm.co.jp/play/MistTrainGirlsX/
+if (/^https?:\/\/pc-play\.games\.dmm\.co\.jp\/play\/MistTrainGirlsX/.test(location.href) ||
+/^https?:\/\/sp-play\.games\.dmm\.co\.jp\/play\/MistTrainGirlsX/.test(location.href)
+) {
+    mark('228');
+}
+
+
+//ガールズブックメーカー
+//http://pc-play.games.dmm.co.jp/play/gbmr/
+//http://sp-play.games.dmm.co.jp/play/gbmr/
+if (/^https?:\/\/pc-play\.games\.dmm\.co\.jp\/play\/gbmr/.test(location.href) ||
+/^https?:\/\/sp-play\.games\.dmm\.co\.jp\/play\/gbmr/.test(location.href)
+) {
+    mark('229');
+}
+
+//デタリキZ
+//http://pc-play.games.dmm.co.jp/play/detarikizx/
+//http://sp-play.games.dmm.co.jp/play/detarikizx/
+if (/^https?:\/\/pc-play\.games\.dmm\.co\.jp\/play\/detarikizx/.test(location.href) ||
+/^https?:\/\/sp-play\.games\.dmm\.co\.jp\/play\/detarikizx/.test(location.href)
+) {
+    mark('230');
+}
+
+//エスカレーションヒロインズ
+//http://pc-play.games.dmm.co.jp/play/escalationheroines/
+//http://sp-play.games.dmm.co.jp/play/escalationheroines/
+if (/^https?:\/\/pc-play\.games\.dmm\.co\.jp\/play\/escalationheroines/.test(location.href) ||
+/^https?:\/\/sp-play\.games\.dmm\.co\.jp\/play\/escalationheroines/.test(location.href)
+) {
+    mark('231');
+}
+
+//DeepOne 虚無と夢幻のフラグメント
+//http://pc-play.games.dmm.co.jp/play/deeponer/
+//http://sp-play.games.dmm.co.jp/play/deeponer/
+if (/^https?:\/\/pc-play\.games\.dmm\.co\.jp\/play\/deeponer/.test(location.href) ||
+/^https?:\/\/sp-play\.games\.dmm\.co\.jp\/play\/deeponer/.test(location.href)
+) {
+    mark('232');
+}
+
+//戦乱プリンセス
+//http://pc-play.games.dmm.com/play/senran/
+//http://sp-play.games.dmm.com/play/senran/
+if (/^https?:\/\/pc-play\.games\.dmm\.com\/play\/senran/.test(location.href) ||
+/^https?:\/\/sp-play\.games\.dmm\.com\/play\/senran/.test(location.href)
+) {
+    mark('84');
+}
+
+//ロストノア
+//http://pc-play.games.dmm.co.jp/play/lostnoahr/
+//http://sp.dmm.co.jp/netgame/play/lostnoahr/
+if (/^https?:\/\/pc-play\.games\.dmm\.co\.jp\/play\/lostnoahr/.test(location.href) ||
+/^https?:\/\/sp-play\.games\.dmm\.co\.jp\/play\/lostnoahr/.test(location.href)
+) {
+    mark('233');
+}
+
+//イケゴブ
+//http://pc-play.games.dmm.co.jp/play/ikegobur/
+//http://sp-play.games.dmm.co.jp/play/ikegobur/
+if (/^https?:\/\/pc-play\.games\.dmm\.co\.jp\/play\/ikegobur/.test(location.href) ||
+/^https?:\/\/sp-play\.games\.dmm\.co\.jp\/play\/ikegobur/.test(location.href)
+) {
+    mark('234');
+}
+
+
+//ミナシゴノシゴト
+//http://pc-play.games.dmm.com/play/minashigo/
+//http://sp-play.games.dmm.com/play/minashigo/
+if (/^https?:\/\/pc-play\.games\.dmm\.com\/play\/minashigo/.test(location.href) ||
+/^https?:\/\/sp-play\.games\.dmm\.com\/play\/minashigo/.test(location.href)
+) {
+    mark('236');
+}
+
+//星彩のアステルマキナ
+//http://pc-play.games.dmm.co.jp/play/astelmachinax/
+//http://sp-play.games.dmm.co.jp/play/astelmachinax/
+if (/^https?:\/\/pc-play\.games\.dmm\.co\.jp\/play\/astelmachinax/.test(location.href) ||
+/^https?:\/\/sp-play\.games\.dmm\.co\.jp\/play\/astelmachinax/.test(location.href)
+) {
+    mark('238');
+}
+
+//オトギフロンティア
+//http://pc-play.games.dmm.co.jp/play/otogi_f_r/
+//http://sp-play.games.dmm.co.jp/play/otogi_f_r_sp/
+if (/^https?:\/\/pc-play\.games\.dmm\.co\.jp\/play\/otogi_f_r/.test(location.href) ||
+/^https?:\/\/sp-play\.games\.dmm\.co\.jp\/play\/otogi_f_r_sp/.test(location.href)
+) {
+    mark('80');
+}
+
+//オトギ_母艦なしストア
+//https://clt.a-i-ad.com/api/app/sync?appVersion=1.0.191&urlScheme=jp.co.dmm.dmmgames.kms
+if (/^https?:\/\/clt\.a-i-ad\.com\/api\/app\/sync\?appVersion\=1\.0\.191\&urlScheme\=jp\.co\.dmm\.dmmgames\.kms/.test(location.href)) {
+    mark('245');
+}
+
+//宝石姫_母艦なしストア
+//https://clt.a-i-ad.com/api/app/sync?appVersion=1.0&urlScheme=jp.dmmgames.jewel_h
+if (/^https?:\/\/clt\.a-i-ad\.com\/api\/app\/sync\?appVersion\=1\.0\&urlScheme\=jp\.dmmgames\.jewel\_h/.test(location.href)) {
+    mark('244');
+}
+
+
+//戦国恋姫オンライン
+//http://pc-play.games.dmm.co.jp/play/oenshinshix/
+//http://sp-play.games.dmm.co.jp/play/oenshinshix_sp/
+if (/^https?:\/\/pc-play\.games\.dmm\.co\.jp\/play\/oenshinshix/.test(location.href) ||
+/^https?:\/\/sp-play\.games\.dmm\.co\.jp\/play\/oenshinshix_sp/.test(location.href)
+) {
+    mark('251');
+}
+
+//エデンズリッター
+//http://pc-play.games.dmm.co.jp/play/edensgrenzex/
+if (/^https?:\/\/pc-play\.games\.dmm\.co\.jp\/play\/edensgrenzex/.test(location.href)) {
+    mark('250');
+}
+
+//DMMゲーム訪問除外(180日)
+//https://games.dmm.co.jp/*
+//http://pc-play.games.dmm.co.jp/play/*
+//http://sp-play.games.dmm.co.jp/play/*
+if (/^https?:\/\/games\.dmm\.co\.jp\//.test(location.href) ||
+/^https?:\/\/pc-play\.games\.dmm\.co\.jp\/play\//.test(location.href) || 
+/^https?:\/\/sp-play\.games\.dmm\.co\.jp\/play\//.test(location.href) ||
+/^https:\/\/ad.games.dmm.co.jp\//.test(location.href)
+) {
+    mark('249',imUid);
+
+    mark('616');
+    mark('617');
+    mark('618');
+    mark('619',imUid);
+}
+
+//DMM全LP除外(30日)
+//https://www.dmm.co.jp/lp/game/*
+if (/^https?:\/\/www\.dmm\.co\.jp\/lp\/game\//.test(location.href)){
+    mark('255');
+}
+
+//DMMプロフ登録完了(30日)
+//https://accounts.dmm.co.jp/welcome/signup/email/apply
+if (/^https?:\/\/accounts\.dmm\.co\.jp\/welcome\/signup\/email\/apply/.test(location.href)){
+    mark('256');
+}
+
+//DMMgames_＋LinksR_除外
+if (/^https?:\/\/sp-play\.games\.dmm\.co\.jp\/play\/pluslinks_r\//.test(location.href) || 
+/^https?:\/\/pc-play\.games\.dmm\.co\.jp\/play\/pluslinks_r\//.test(location.href)
+) {
+    mark('257');
+}
+
+//http://pc-play.games.dmm.co.jp/play/****
+//http://sp-play.games.dmm.co.jp/play/****
+if (/^https?:\/\/sp-play\.games\.dmm\.co\.jp\/play/.test(location.href) || 
+/^https?:\/\/pc-play\.games\.dmm\.co\.jp\/play/.test(location.href)
+) {
+    mark('266');
+    mark('306');
+    mark('361');
+}
+
+},pickscript:function(values,sizzle){}},"453134767-443":{condition:{path:".*"},values:{},action:function(audienceId,values,sizzle){var cid = 199;
+
+var x9FpId = (function() {
+  if (window.localStorage === undefined || window.localStorage === null) {
+    return null;
+  }
+  var id = window.localStorage.getItem('ninja_x9uid');
+  if (id === undefined || id === null) {
+    return null;
+  }
+  return id;
+})();
+
+var conversion = function(pgid, target) {
+  var url = '//chikayo-dsp.shinobi.jp/targeting/conversion?audience_id=' + audienceId + '&campaign_id=' + cid + '&product_group_id=' + pgid + '&target=' + target + '&dummy=' + new Date().getTime();
+  if (x9FpId !== null) {
+    url += '&x9_fp_audience_id=' + x9FpId;
+  }
+  (new Image()).src = url;
+};
+
+// CV1
+if (/^http?s:\/\/www\.dmm\.com\/netgame\/thanks\/mgcm7xgt85.html/.test(location.href)){
+  conversion(2856,3);
+}},pickscript:function(values,sizzle){}}});
+  !function i(a,l,u){function c(t,e){if(!l[t]){if(!a[t]){var n="function"==typeof require&&require;if(!e&&n)return n(t,!0);if(s)return s(t,!0);var r=new Error("Cannot find module '"+t+"'");throw r.code="MODULE_NOT_FOUND",r}var o=l[t]={exports:{}};a[t][0].call(o.exports,function(e){return c(a[t][1][e]||e)},o,o.exports,i,a,l,u)}return l[t].exports}for(var s="function"==typeof require&&require,e=0;e<u.length;e++)c(u[e]);return c}({1:[function(p,n,e){n.exports={track:function(e,n){var r=p("sizzle"),o=this.matches(e.pick||{}),i={};e.admin&&((a=document.createElement("div")).innerHTML='<div style="padding:3px;line-height:1;position:fixed;right:0px;bottom:0px;font-size:10px;font-weight:bold;text-align:center;color:#fff;background-color:#16a085;z-index:100000;"><svg style="width:18px;height:18px;transform: rotate(-20deg);" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 400 400"><path fill="#fff" d="M247.7,153c-12.8-65.5-47.4-113.2-47.4-113.2S165.8,87.5,153,153c-65.5,12.8-113.2,47.4-113.2,47.4s47.6,34.5,113.2,47.4c12.8,65.5,47.4,113.2,47.4,113.2s34.5-47.6,47.4-113.2c65.5-12.8,113.2-47.4,113.2-47.4S313.3,165.8,247.7,153zM200.4,236.2c-19.8,0-35.8-16-35.8-35.8c0-19.8,16-35.8,35.8-35.8c19.8,0,35.8,16,35.8,35.8C236.2,220.2,220.2,236.2,200.4,236.2z"></svg></div>',document.body.appendChild(a),setInterval(function(){a.style.cssText="display: none"},3e3));for(var t in this.setSessionid(),o){if(o[t].tag!==n){var a;(a=document.createElement("div")).innerHTML=o[t].tag;for(var l=a.getElementsByTagName("script"),u=0;u<l.length;u++){var c=document.createElement("script");c.type="text/javascript",""!==l[u].text&&(c.text=l[u].text),""!==l[u].src&&(c.src=l[u].src),document.body.appendChild(c)}}o[t].pickscript!==n&&o[t].pickscript(i,r),i[t]=this.pick(o[t].values||{},r)}window.__chikayo__===n&&(window.__chikayo__={callback:{}});var s="C_"+(new Date).getTime()+"_"+Math.floor(1e4*Math.random());window.__chikayo__.callback[s]=function(e){for(var t in o)o[t].action!==n&&o[t].action(e,i,r)},null===this.getX9uid()&&this.setX9uid(this.createX9uid());var d=document.createElement("script");d.type="text/javascript",d.src="https://dmp.im-apps.net/sdk/im-uid.js",document.body.appendChild(d),null===this.getImUid()&&this.createImUid();var f=document.createElement("script");f.type="text/javascript",f.src="//sync.shinobi.jp/v2/sync/ne?t=js&r="+encodeURIComponent(document.location.protocol+"//"+e.host+"/track?cid="+e.clientId+"&ref="+encodeURIComponent(document.referrer)+"&jsref="+encodeURIComponent(window.location.href)+"&time="+(new Date).getTime()+"&x9uid="+this.getX9uid()+"&imuid="+this.getImUid()+"&picked="+encodeURIComponent(JSON.stringify(i))+"&callback=__chikayo__.callback."+s+"&uid="),document.body.appendChild(f)},getImUid:function(){var e="disable-local-storage";try{void 0!==window.localStorage&&null!==window.localStorage&&(e=window.localStorage.getItem("ninja_im_uid"))}catch(e){}return e},createImUid:function(){var t="";window.IMUIDRequest=window.IMUIDRequest||[],IMUIDRequest.push({customerId:1021173,callback:function(e){e.uid&&(t=e.uid,n.exports.setImUid(t))},callbackTimeout:1e3})},setImUid:function(e){try{if(void 0!==window.localStorage&&null!==window.localStorage){var t=(new Date).getTime()/1e3,n=window.localStorage.getItem("ninja_im_uid"),r=window.localStorage.getItem("ninja_im_uid_last_updated");(null===n||null==r||isNaN(r)||2592e3<t-r)&&(window.localStorage.setItem("ninja_im_uid",e),window.localStorage.setItem("ninja_im_uid_last_updated",t))}}catch(e){}},getX9uid:function(){var e="disable-local-storage";try{void 0!==window.localStorage&&null!==window.localStorage&&(e=window.localStorage.getItem("ninja_x9uid"))}catch(e){}return e},setX9uid:function(e){if(void 0!==window.localStorage&&null!==window.localStorage)try{var t=(new Date).getTime()/1e3,n=window.localStorage.getItem("ninja_x9uid_last_updated");(null==n||isNaN(n)||31536e3<t-n)&&(window.localStorage.setItem("ninja_x9uid",e),window.localStorage.setItem("ninja_x9uid_last_updated",t))}catch(e){}},createX9uid:function(){for(var e="xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".split(""),t=0,n=e.length;t<n;t++)switch(e[t]){case"x":e[t]=Math.floor(16*Math.random()).toString(16);break;case"y":e[t]=(Math.floor(4*Math.random())+8).toString(16)}return e.join("")},getSessionid:function(){var e="disable-local-storage";try{void 0!==window.localStorage&&null!==window.localStorage&&(e=window.localStorage.getItem("ninja_sessionid"))}catch(e){}return e},setSessionid:function(){if(void 0!==window.localStorage&&null!==window.localStorage)try{var e=(new Date).getTime()/1e3,t=this.getSessionid(),n=window.localStorage.getItem("ninja_sessionid_last_updated");(null==t||null==n||isNaN(n)||1800<e-n||/__CHIKAYO_BID_ID__/.test(document.referrer))&&window.localStorage.setItem("ninja_sessionid",this.createSessionid()),window.localStorage.setItem("ninja_sessionid_last_updated",e)}catch(e){}},createSessionid:function(){for(var e="xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".split(""),t=0,n=e.length;t<n;t++)switch(e[t]){case"x":e[t]=Math.floor(16*Math.random()).toString(16);break;case"y":e[t]=(Math.floor(4*Math.random())+8).toString(16)}return e.join("")},matches:function(e,t){var n={};for(var r in e){var o=!0;for(var i in e[r].condition){var a=e[r].condition[i];switch(i){case"path":o=o&&new RegExp(a).test(window.location.pathname);break;case"host":o=o&&new RegExp(a).test(window.location.hostname);break;case"href":o=o&&new RegExp(a).test(window.location.href)}if(!o)break}o&&(n[r]=e[r])}return n},pick:function(e,t,n){var r={};for(var o in e){var i=e[o],a=n;if(i.selector!==n){var l=t(i.selector)[0];l!==n&&(a="text"===i.target?t.getText(l):t.attr(l,i.target))}if(a!==n&&i.filter!==n)for(var u in i.filter)a="@javascript"===u?i.filter[u](a):a.replace(new RegExp(u,"g"),i.filter[u]);r[o]=a!==n?a:i}return r.language=window.navigator.language,r.session_id=this.getSessionid(),453135519==config.clientId&&(r.href=window.location.href),r}}},{sizzle:3}],2:[function(e,t,n){!function(t){if("undefined"!=typeof JSON&&(window.NINJA_X9_CID_20250207||(window.NINJA_X9_CID_20250207={}),!window.NINJA_X9_CID_20250207[t.clientId])){window.NINJA_X9_CID_20250207[t.clientId]=!0;var n=e("./chikayo.js"),r=function(e){if("DOMContentLoaded"===e.type)document.removeEventListener("DOMContentLoaded",r);else{if("interactive"!==document.readyState&&"complete"!==document.readyState)return;window.detachEvent("onreadystatechange",r)}n.track(t)};!document.readyState||"interactive"!==document.readyState&&"complete"!==document.readyState?document.addEventListener?document.addEventListener("DOMContentLoaded",r,!1):window.attachEvent&&window.attachEvent("onreadystatechange",r):n.track(t)}}(config)},{"./chikayo.js":1}],3:[function(e,_e,t){!function(n){function d(e,t){var n="0x"+e.slice(1)-65536;return t||(n<0?String.fromCharCode(65536+n):String.fromCharCode(n>>10|55296,1023&n|56320))}function o(){S()}var e,p,y,i,a,h,f,g,b,u,c,S,N,l,C,m,s,w,v,E="sizzle"+ +new Date,x=n.document,I=0,r=0,_=ue(),D=ue(),A=ue(),T=ue(),L=function(e,t){return e===t&&(c=!0),0},k={}.hasOwnProperty,t=[],q=t.pop,M=t.push,R=t.push,j=t.slice,B=function(e,t){for(var n=0,r=e.length;n<r;n++)if(e[n]===t)return n;return-1},z="checked|selected|async|autofocus|autoplay|controls|defer|disabled|hidden|ismap|loop|multiple|open|readonly|required|scoped",O="[\\x20\\t\\r\\n\\f]",U="(?:\\\\[\\da-fA-F]{1,6}"+O+"?|\\\\[^\\r\\n\\f]|[\\w-]|[^\0-\\x7f])+",H="\\["+O+"*("+U+")(?:"+O+"*([*^$|!~]?=)"+O+"*(?:'((?:\\\\.|[^\\\\'])*)'|\"((?:\\\\.|[^\\\\\"])*)\"|("+U+"))|)"+O+"*\\]",$=":("+U+")(?:\\((('((?:\\\\.|[^\\\\'])*)'|\"((?:\\\\.|[^\\\\\"])*)\")|((?:\\\\.|[^\\\\()[\\]]|"+H+")*)|.*)\\)|)",F=new RegExp(O+"+","g"),P=new RegExp("^"+O+"+|((?:^|[^\\\\])(?:\\\\.)*)"+O+"+$","g"),X=new RegExp("^"+O+"*,"+O+"*"),J=new RegExp("^"+O+"*([>+~]|"+O+")"+O+"*"),G=new RegExp(O+"|>"),V=new RegExp($),K=new RegExp("^"+U+"$"),Y={ID:new RegExp("^#("+U+")"),CLASS:new RegExp("^\\.("+U+")"),TAG:new RegExp("^("+U+"|[*])"),ATTR:new RegExp("^"+H),PSEUDO:new RegExp("^"+$),CHILD:new RegExp("^:(only|first|last|nth|nth-last)-(child|of-type)(?:\\("+O+"*(even|odd|(([+-]|)(\\d*)n|)"+O+"*(?:([+-]|)"+O+"*(\\d+)|))"+O+"*\\)|)","i"),bool:new RegExp("^(?:"+z+")$","i"),needsContext:new RegExp("^"+O+"*[>+~]|:(even|odd|eq|gt|lt|nth|first|last)(?:\\("+O+"*((?:-\\d)?\\d*)"+O+"*\\)|)(?=[^-]|$)","i")},Q=/HTML$/i,W=/^(?:input|select|textarea|button)$/i,Z=/^h\d$/i,ee=/^[^{]+\{\s*\[native \w/,te=/^(?:#([\w-]+)|(\w+)|\.([\w-]+))$/,ne=/[+~]/,re=new RegExp("\\\\[\\da-fA-F]{1,6}"+O+"?|\\\\([^\\r\\n\\f])","g"),oe=/([\0-\x1f\x7f]|^-?\d)|^-$|[^\0-\x1f\x7f-\uFFFF\w-]/g,ie=function(e,t){return t?"\0"===e?"�":e.slice(0,-1)+"\\"+e.charCodeAt(e.length-1).toString(16)+" ":"\\"+e},ae=ye(function(e){return!0===e.disabled&&"fieldset"===e.nodeName.toLowerCase()},{dir:"parentNode",next:"legend"});try{R.apply(t=j.call(x.childNodes),x.childNodes),t[x.childNodes.length].nodeType}catch(e){R={apply:t.length?function(e,t){M.apply(e,j.call(t))}:function(e,t){for(var n=e.length,r=0;e[n++]=t[r++];);e.length=n-1}}}function le(t,e,n,r){var o,i,a,l,u,c,s,d=e&&e.ownerDocument,f=e?e.nodeType:9;if(n=n||[],"string"!=typeof t||!t||1!==f&&9!==f&&11!==f)return n;if(!r&&(S(e),e=e||N,C)){if(11!==f&&(u=te.exec(t)))if(o=u[1]){if(9===f){if(!(a=e.getElementById(o)))return n;if(a.id===o)return n.push(a),n}else if(d&&(a=d.getElementById(o))&&v(e,a)&&a.id===o)return n.push(a),n}else{if(u[2])return R.apply(n,e.getElementsByTagName(t)),n;if((o=u[3])&&p.getElementsByClassName&&e.getElementsByClassName)return R.apply(n,e.getElementsByClassName(o)),n}if(p.qsa&&!T[t+" "]&&(!m||!m.test(t))&&(1!==f||"object"!==e.nodeName.toLowerCase())){if(s=t,d=e,1===f&&(G.test(t)||J.test(t))){for((d=ne.test(t)&&we(e.parentNode)||e)===e&&p.scope||((l=e.getAttribute("id"))?l=l.replace(oe,ie):e.setAttribute("id",l=E)),i=(c=h(t)).length;i--;)c[i]=(l?"#"+l:":scope")+" "+xe(c[i]);s=c.join(",")}try{return R.apply(n,d.querySelectorAll(s)),n}catch(e){T(t,!0)}finally{l===E&&e.removeAttribute("id")}}}return g(t.replace(P,"$1"),e,n,r)}function ue(){var n=[];function r(e,t){return n.push(e+" ")>y.cacheLength&&delete r[n.shift()],r[e+" "]=t}return r}function ce(e){return e[E]=!0,e}function se(e){var t=N.createElement("fieldset");try{return!!e(t)}catch(e){return!1}finally{t.parentNode&&t.parentNode.removeChild(t),t=null}}function de(e,t){for(var n=e.split("|"),r=n.length;r--;)y.attrHandle[n[r]]=t}function fe(e,t){var n=t&&e,r=n&&1===e.nodeType&&1===t.nodeType&&e.sourceIndex-t.sourceIndex;if(r)return r;if(n)for(;n=n.nextSibling;)if(n===t)return-1;return e?1:-1}function pe(t){return function(e){return"input"===e.nodeName.toLowerCase()&&e.type===t}}function he(n){return function(e){var t=e.nodeName.toLowerCase();return("input"===t||"button"===t)&&e.type===n}}function ge(t){return function(e){return"form"in e?e.parentNode&&!1===e.disabled?"label"in e?"label"in e.parentNode?e.parentNode.disabled===t:e.disabled===t:e.isDisabled===t||e.isDisabled!==!t&&ae(e)===t:e.disabled===t:"label"in e&&e.disabled===t}}function me(a){return ce(function(i){return i=+i,ce(function(e,t){for(var n,r=a([],e.length,i),o=r.length;o--;)e[n=r[o]]&&(e[n]=!(t[n]=e[n]))})})}function we(e){return e&&void 0!==e.getElementsByTagName&&e}for(e in p=le.support={},a=le.isXML=function(e){var t=e.namespaceURI,n=(e.ownerDocument||e).documentElement;return!Q.test(t||n&&n.nodeName||"HTML")},S=le.setDocument=function(e){var t,n,r=e?e.ownerDocument||e:x;return r!=N&&9===r.nodeType&&r.documentElement&&(l=(N=r).documentElement,C=!a(N),x!=N&&(n=N.defaultView)&&n.top!==n&&(n.addEventListener?n.addEventListener("unload",o,!1):n.attachEvent&&n.attachEvent("onunload",o)),p.scope=se(function(e){return l.appendChild(e).appendChild(N.createElement("div")),void 0!==e.querySelectorAll&&!e.querySelectorAll(":scope fieldset div").length}),p.attributes=se(function(e){return e.className="i",!e.getAttribute("className")}),p.getElementsByTagName=se(function(e){return e.appendChild(N.createComment("")),!e.getElementsByTagName("*").length}),p.getElementsByClassName=ee.test(N.getElementsByClassName),p.getById=se(function(e){return l.appendChild(e).id=E,!N.getElementsByName||!N.getElementsByName(E).length}),p.getById?(y.filter.ID=function(e){var t=e.replace(re,d);return function(e){return e.getAttribute("id")===t}},y.find.ID=function(e,t){if(void 0!==t.getElementById&&C){var n=t.getElementById(e);return n?[n]:[]}}):(y.filter.ID=function(e){var n=e.replace(re,d);return function(e){var t=void 0!==e.getAttributeNode&&e.getAttributeNode("id");return t&&t.value===n}},y.find.ID=function(e,t){if(void 0!==t.getElementById&&C){var n,r,o,i=t.getElementById(e);if(i){if((n=i.getAttributeNode("id"))&&n.value===e)return[i];for(o=t.getElementsByName(e),r=0;i=o[r++];)if((n=i.getAttributeNode("id"))&&n.value===e)return[i]}return[]}}),y.find.TAG=p.getElementsByTagName?function(e,t){return void 0!==t.getElementsByTagName?t.getElementsByTagName(e):p.qsa?t.querySelectorAll(e):void 0}:function(e,t){var n,r=[],o=0,i=t.getElementsByTagName(e);if("*"!==e)return i;for(;n=i[o++];)1===n.nodeType&&r.push(n);return r},y.find.CLASS=p.getElementsByClassName&&function(e,t){if(void 0!==t.getElementsByClassName&&C)return t.getElementsByClassName(e)},s=[],m=[],(p.qsa=ee.test(N.querySelectorAll))&&(se(function(e){var t;l.appendChild(e).innerHTML="<a id='"+E+"'></a><select id='"+E+"-\r\\' msallowcapture=''><option selected=''></option></select>",e.querySelectorAll("[msallowcapture^='']").length&&m.push("[*^$]="+O+"*(?:''|\"\")"),e.querySelectorAll("[selected]").length||m.push("\\["+O+"*(?:value|"+z+")"),e.querySelectorAll("[id~="+E+"-]").length||m.push("~="),(t=N.createElement("input")).setAttribute("name",""),e.appendChild(t),e.querySelectorAll("[name='']").length||m.push("\\["+O+"*name"+O+"*="+O+"*(?:''|\"\")"),e.querySelectorAll(":checked").length||m.push(":checked"),e.querySelectorAll("a#"+E+"+*").length||m.push(".#.+[+~]"),e.querySelectorAll("\\\f"),m.push("[\\r\\n\\f]")}),se(function(e){e.innerHTML="<a href='' disabled='disabled'></a><select disabled='disabled'><option/></select>";var t=N.createElement("input");t.setAttribute("type","hidden"),e.appendChild(t).setAttribute("name","D"),e.querySelectorAll("[name=d]").length&&m.push("name"+O+"*[*^$|!~]?="),2!==e.querySelectorAll(":enabled").length&&m.push(":enabled",":disabled"),l.appendChild(e).disabled=!0,2!==e.querySelectorAll(":disabled").length&&m.push(":enabled",":disabled"),e.querySelectorAll("*,:x"),m.push(",.*:")})),(p.matchesSelector=ee.test(w=l.matches||l.webkitMatchesSelector||l.mozMatchesSelector||l.oMatchesSelector||l.msMatchesSelector))&&se(function(e){p.disconnectedMatch=w.call(e,"*"),w.call(e,"[s!='']:x"),s.push("!=",$)}),m=m.length&&new RegExp(m.join("|")),s=s.length&&new RegExp(s.join("|")),t=ee.test(l.compareDocumentPosition),v=t||ee.test(l.contains)?function(e,t){var n=9===e.nodeType?e.documentElement:e,r=t&&t.parentNode;return e===r||!(!r||1!==r.nodeType||!(n.contains?n.contains(r):e.compareDocumentPosition&&16&e.compareDocumentPosition(r)))}:function(e,t){if(t)for(;t=t.parentNode;)if(t===e)return!0;return!1},L=t?function(e,t){if(e===t)return c=!0,0;var n=!e.compareDocumentPosition-!t.compareDocumentPosition;return n||(1&(n=(e.ownerDocument||e)==(t.ownerDocument||t)?e.compareDocumentPosition(t):1)||!p.sortDetached&&t.compareDocumentPosition(e)===n?e==N||e.ownerDocument==x&&v(x,e)?-1:t==N||t.ownerDocument==x&&v(x,t)?1:u?B(u,e)-B(u,t):0:4&n?-1:1)}:function(e,t){if(e===t)return c=!0,0;var n,r=0,o=e.parentNode,i=t.parentNode,a=[e],l=[t];if(!o||!i)return e==N?-1:t==N?1:o?-1:i?1:u?B(u,e)-B(u,t):0;if(o===i)return fe(e,t);for(n=e;n=n.parentNode;)a.unshift(n);for(n=t;n=n.parentNode;)l.unshift(n);for(;a[r]===l[r];)r++;return r?fe(a[r],l[r]):a[r]==x?-1:l[r]==x?1:0}),N},le.matches=function(e,t){return le(e,null,null,t)},le.matchesSelector=function(e,t){if(S(e),p.matchesSelector&&C&&!T[t+" "]&&(!s||!s.test(t))&&(!m||!m.test(t)))try{var n=w.call(e,t);if(n||p.disconnectedMatch||e.document&&11!==e.document.nodeType)return n}catch(e){T(t,!0)}return 0<le(t,N,null,[e]).length},le.contains=function(e,t){return(e.ownerDocument||e)!=N&&S(e),v(e,t)},le.attr=function(e,t){(e.ownerDocument||e)!=N&&S(e);var n=y.attrHandle[t.toLowerCase()],r=n&&k.call(y.attrHandle,t.toLowerCase())?n(e,t,!C):void 0;return void 0!==r?r:p.attributes||!C?e.getAttribute(t):(r=e.getAttributeNode(t))&&r.specified?r.value:null},le.escape=function(e){return(e+"").replace(oe,ie)},le.error=function(e){throw new Error("Syntax error, unrecognized expression: "+e)},le.uniqueSort=function(e){var t,n=[],r=0,o=0;if(c=!p.detectDuplicates,u=!p.sortStable&&e.slice(0),e.sort(L),c){for(;t=e[o++];)t===e[o]&&(r=n.push(o));for(;r--;)e.splice(n[r],1)}return u=null,e},i=le.getText=function(e){var t,n="",r=0,o=e.nodeType;if(o){if(1===o||9===o||11===o){if("string"==typeof e.textContent)return e.textContent;for(e=e.firstChild;e;e=e.nextSibling)n+=i(e)}else if(3===o||4===o)return e.nodeValue}else for(;t=e[r++];)n+=i(t);return n},(y=le.selectors={cacheLength:50,createPseudo:ce,match:Y,attrHandle:{},find:{},relative:{">":{dir:"parentNode",first:!0}," ":{dir:"parentNode"},"+":{dir:"previousSibling",first:!0},"~":{dir:"previousSibling"}},preFilter:{ATTR:function(e){return e[1]=e[1].replace(re,d),e[3]=(e[3]||e[4]||e[5]||"").replace(re,d),"~="===e[2]&&(e[3]=" "+e[3]+" "),e.slice(0,4)},CHILD:function(e){return e[1]=e[1].toLowerCase(),"nth"===e[1].slice(0,3)?(e[3]||le.error(e[0]),e[4]=+(e[4]?e[5]+(e[6]||1):2*("even"===e[3]||"odd"===e[3])),e[5]=+(e[7]+e[8]||"odd"===e[3])):e[3]&&le.error(e[0]),e},PSEUDO:function(e){var t,n=!e[6]&&e[2];return Y.CHILD.test(e[0])?null:(e[3]?e[2]=e[4]||e[5]||"":n&&V.test(n)&&(t=h(n,!0))&&(t=n.indexOf(")",n.length-t)-n.length)&&(e[0]=e[0].slice(0,t),e[2]=n.slice(0,t)),e.slice(0,3))}},filter:{TAG:function(e){var t=e.replace(re,d).toLowerCase();return"*"===e?function(){return!0}:function(e){return e.nodeName&&e.nodeName.toLowerCase()===t}},CLASS:function(e){var t=_[e+" "];return t||(t=new RegExp("(^|"+O+")"+e+"("+O+"|$)"))&&_(e,function(e){return t.test("string"==typeof e.className&&e.className||void 0!==e.getAttribute&&e.getAttribute("class")||"")})},ATTR:function(n,r,o){return function(e){var t=le.attr(e,n);return null==t?"!="===r:!r||(t+="","="===r?t===o:"!="===r?t!==o:"^="===r?o&&0===t.indexOf(o):"*="===r?o&&-1<t.indexOf(o):"$="===r?o&&t.slice(-o.length)===o:"~="===r?-1<(" "+t.replace(F," ")+" ").indexOf(o):"|="===r&&(t===o||t.slice(0,o.length+1)===o+"-"))}},CHILD:function(h,e,t,g,m){var w="nth"!==h.slice(0,3),v="last"!==h.slice(-4),x="of-type"===e;return 1===g&&0===m?function(e){return!!e.parentNode}:function(e,t,n){var r,o,i,a,l,u,c=w!=v?"nextSibling":"previousSibling",s=e.parentNode,d=x&&e.nodeName.toLowerCase(),f=!n&&!x,p=!1;if(s){if(w){for(;c;){for(a=e;a=a[c];)if(x?a.nodeName.toLowerCase()===d:1===a.nodeType)return!1;u=c="only"===h&&!u&&"nextSibling"}return!0}if(u=[v?s.firstChild:s.lastChild],v&&f){for(p=(l=(r=(o=(i=(a=s)[E]||(a[E]={}))[a.uniqueID]||(i[a.uniqueID]={}))[h]||[])[0]===I&&r[1])&&r[2],a=l&&s.childNodes[l];a=++l&&a&&a[c]||(p=l=0)||u.pop();)if(1===a.nodeType&&++p&&a===e){o[h]=[I,l,p];break}}else if(f&&(p=l=(r=(o=(i=(a=e)[E]||(a[E]={}))[a.uniqueID]||(i[a.uniqueID]={}))[h]||[])[0]===I&&r[1]),!1===p)for(;(a=++l&&a&&a[c]||(p=l=0)||u.pop())&&((x?a.nodeName.toLowerCase()!==d:1!==a.nodeType)||!++p||(f&&((o=(i=a[E]||(a[E]={}))[a.uniqueID]||(i[a.uniqueID]={}))[h]=[I,p]),a!==e)););return(p-=m)===g||p%g==0&&0<=p/g}}},PSEUDO:function(e,i){var t,a=y.pseudos[e]||y.setFilters[e.toLowerCase()]||le.error("unsupported pseudo: "+e);return a[E]?a(i):1<a.length?(t=[e,e,"",i],y.setFilters.hasOwnProperty(e.toLowerCase())?ce(function(e,t){for(var n,r=a(e,i),o=r.length;o--;)e[n=B(e,r[o])]=!(t[n]=r[o])}):function(e){return a(e,0,t)}):a}},pseudos:{not:ce(function(e){var r=[],o=[],l=f(e.replace(P,"$1"));return l[E]?ce(function(e,t,n,r){for(var o,i=l(e,null,r,[]),a=e.length;a--;)(o=i[a])&&(e[a]=!(t[a]=o))}):function(e,t,n){return r[0]=e,l(r,null,n,o),r[0]=null,!o.pop()}}),has:ce(function(t){return function(e){return 0<le(t,e).length}}),contains:ce(function(t){return t=t.replace(re,d),function(e){return-1<(e.textContent||i(e)).indexOf(t)}}),lang:ce(function(n){return K.test(n||"")||le.error("unsupported lang: "+n),n=n.replace(re,d).toLowerCase(),function(e){var t;do{if(t=C?e.lang:e.getAttribute("xml:lang")||e.getAttribute("lang"))return(t=t.toLowerCase())===n||0===t.indexOf(n+"-")}while((e=e.parentNode)&&1===e.nodeType);return!1}}),target:function(e){var t=n.location&&n.location.hash;return t&&t.slice(1)===e.id},root:function(e){return e===l},focus:function(e){return e===N.activeElement&&(!N.hasFocus||N.hasFocus())&&!!(e.type||e.href||~e.tabIndex)},enabled:ge(!1),disabled:ge(!0),checked:function(e){var t=e.nodeName.toLowerCase();return"input"===t&&!!e.checked||"option"===t&&!!e.selected},selected:function(e){return e.parentNode&&e.parentNode.selectedIndex,!0===e.selected},empty:function(e){for(e=e.firstChild;e;e=e.nextSibling)if(e.nodeType<6)return!1;return!0},parent:function(e){return!y.pseudos.empty(e)},header:function(e){return Z.test(e.nodeName)},input:function(e){return W.test(e.nodeName)},button:function(e){var t=e.nodeName.toLowerCase();return"input"===t&&"button"===e.type||"button"===t},text:function(e){var t;return"input"===e.nodeName.toLowerCase()&&"text"===e.type&&(null==(t=e.getAttribute("type"))||"text"===t.toLowerCase())},first:me(function(){return[0]}),last:me(function(e,t){return[t-1]}),eq:me(function(e,t,n){return[n<0?n+t:n]}),even:me(function(e,t){for(var n=0;n<t;n+=2)e.push(n);return e}),odd:me(function(e,t){for(var n=1;n<t;n+=2)e.push(n);return e}),lt:me(function(e,t,n){for(var r=n<0?n+t:t<n?t:n;0<=--r;)e.push(r);return e}),gt:me(function(e,t,n){for(var r=n<0?n+t:n;++r<t;)e.push(r);return e})}}).pseudos.nth=y.pseudos.eq,{radio:!0,checkbox:!0,file:!0,password:!0,image:!0})y.pseudos[e]=pe(e);for(e in{submit:!0,reset:!0})y.pseudos[e]=he(e);function ve(){}function xe(e){for(var t=0,n=e.length,r="";t<n;t++)r+=e[t].value;return r}function ye(l,e,t){var u=e.dir,c=e.next,s=c||u,d=t&&"parentNode"===s,f=r++;return e.first?function(e,t,n){for(;e=e[u];)if(1===e.nodeType||d)return l(e,t,n);return!1}:function(e,t,n){var r,o,i,a=[I,f];if(n){for(;e=e[u];)if((1===e.nodeType||d)&&l(e,t,n))return!0}else for(;e=e[u];)if(1===e.nodeType||d)if(o=(i=e[E]||(e[E]={}))[e.uniqueID]||(i[e.uniqueID]={}),c&&c===e.nodeName.toLowerCase())e=e[u]||e;else{if((r=o[s])&&r[0]===I&&r[1]===f)return a[2]=r[2];if((o[s]=a)[2]=l(e,t,n))return!0}return!1}}function be(o){return 1<o.length?function(e,t,n){for(var r=o.length;r--;)if(!o[r](e,t,n))return!1;return!0}:o[0]}function Se(e,t,n,r,o){for(var i,a=[],l=0,u=e.length,c=null!=t;l<u;l++)(i=e[l])&&(n&&!n(i,r,o)||(a.push(i),c&&t.push(l)));return a}function Ne(p,h,g,m,w,e){return m&&!m[E]&&(m=Ne(m)),w&&!w[E]&&(w=Ne(w,e)),ce(function(e,t,n,r){var o,i,a,l=[],u=[],c=t.length,s=e||function(e,t,n){for(var r=0,o=t.length;r<o;r++)le(e,t[r],n);return n}(h||"*",n.nodeType?[n]:n,[]),d=!p||!e&&h?s:Se(s,l,p,n,r),f=g?w||(e?p:c||m)?[]:t:d;if(g&&g(d,f,n,r),m)for(o=Se(f,u),m(o,[],n,r),i=o.length;i--;)(a=o[i])&&(f[u[i]]=!(d[u[i]]=a));if(e){if(w||p){if(w){for(o=[],i=f.length;i--;)(a=f[i])&&o.push(d[i]=a);w(null,f=[],o,r)}for(i=f.length;i--;)(a=f[i])&&-1<(o=w?B(e,a):l[i])&&(e[o]=!(t[o]=a))}}else f=Se(f===t?f.splice(c,f.length):f),w?w(null,t,f,r):R.apply(t,f)})}function Ce(e){for(var o,t,n,r=e.length,i=y.relative[e[0].type],a=i||y.relative[" "],l=i?1:0,u=ye(function(e){return e===o},a,!0),c=ye(function(e){return-1<B(o,e)},a,!0),s=[function(e,t,n){var r=!i&&(n||t!==b)||((o=t).nodeType?u:c)(e,t,n);return o=null,r}];l<r;l++)if(t=y.relative[e[l].type])s=[ye(be(s),t)];else{if((t=y.filter[e[l].type].apply(null,e[l].matches))[E]){for(n=++l;n<r&&!y.relative[e[n].type];n++);return Ne(1<l&&be(s),1<l&&xe(e.slice(0,l-1).concat({value:" "===e[l-2].type?"*":""})).replace(P,"$1"),t,l<n&&Ce(e.slice(l,n)),n<r&&Ce(e=e.slice(n)),n<r&&xe(e))}s.push(t)}return be(s)}function Ee(m,w){function e(e,t,n,r,o){var i,a,l,u=0,c="0",s=e&&[],d=[],f=b,p=e||x&&y.find.TAG("*",o),h=I+=null==f?1:Math.random()||.1,g=p.length;for(o&&(b=t==N||t||o);c!==g&&null!=(i=p[c]);c++){if(x&&i){for(a=0,t||i.ownerDocument==N||(S(i),n=!C);l=m[a++];)if(l(i,t||N,n)){r.push(i);break}o&&(I=h)}v&&((i=!l&&i)&&u--,e&&s.push(i))}if(u+=c,v&&c!==u){for(a=0;l=w[a++];)l(s,d,t,n);if(e){if(0<u)for(;c--;)s[c]||d[c]||(d[c]=q.call(r));d=Se(d)}R.apply(r,d),o&&!e&&0<d.length&&1<u+w.length&&le.uniqueSort(r)}return o&&(I=h,b=f),s}var v=0<w.length,x=0<m.length;return v?ce(e):e}ve.prototype=y.filters=y.pseudos,y.setFilters=new ve,h=le.tokenize=function(e,t){var n,r,o,i,a,l,u,c=D[e+" "];if(c)return t?0:c.slice(0);for(a=e,l=[],u=y.preFilter;a;){for(i in n&&!(r=X.exec(a))||(r&&(a=a.slice(r[0].length)||a),l.push(o=[])),n=!1,(r=J.exec(a))&&(n=r.shift(),o.push({value:n,type:r[0].replace(P," ")}),a=a.slice(n.length)),y.filter)!(r=Y[i].exec(a))||u[i]&&!(r=u[i](r))||(n=r.shift(),o.push({value:n,type:i,matches:r}),a=a.slice(n.length));if(!n)break}return t?a.length:a?le.error(e):D(e,l).slice(0)},f=le.compile=function(e,t){var n,r=[],o=[],i=A[e+" "];if(!i){for(n=(t=t||h(e)).length;n--;)(i=Ce(t[n]))[E]?r.push(i):o.push(i);(i=A(e,Ee(o,r))).selector=e}return i},g=le.select=function(e,t,n,r){var o,i,a,l,u,c="function"==typeof e&&e,s=!r&&h(e=c.selector||e);if(n=n||[],1===s.length){if(2<(i=s[0]=s[0].slice(0)).length&&"ID"===(a=i[0]).type&&9===t.nodeType&&C&&y.relative[i[1].type]){if(!(t=(y.find.ID(a.matches[0].replace(re,d),t)||[])[0]))return n;c&&(t=t.parentNode),e=e.slice(i.shift().value.length)}for(o=Y.needsContext.test(e)?0:i.length;o--&&(a=i[o],!y.relative[l=a.type]);)if((u=y.find[l])&&(r=u(a.matches[0].replace(re,d),ne.test(i[0].type)&&we(t.parentNode)||t))){if(i.splice(o,1),!(e=r.length&&xe(i)))return R.apply(n,r),n;break}}return(c||f(e,s))(r,t,!C,n,!t||ne.test(e)&&we(t.parentNode)||t),n},p.sortStable=E.split("").sort(L).join("")===E,p.detectDuplicates=!!c,S(),p.sortDetached=se(function(e){return 1&e.compareDocumentPosition(N.createElement("fieldset"))}),se(function(e){return e.innerHTML="<a href='#'></a>","#"===e.firstChild.getAttribute("href")})||de("type|href|height|width",function(e,t,n){if(!n)return e.getAttribute(t,"type"===t.toLowerCase()?1:2)}),p.attributes&&se(function(e){return e.innerHTML="<input/>",e.firstChild.setAttribute("value",""),""===e.firstChild.getAttribute("value")})||de("value",function(e,t,n){if(!n&&"input"===e.nodeName.toLowerCase())return e.defaultValue}),se(function(e){return null==e.getAttribute("disabled")})||de(z,function(e,t,n){var r;if(!n)return!0===e[t]?t.toLowerCase():(r=e.getAttributeNode(t))&&r.specified?r.value:null});var Ie=n.Sizzle;le.noConflict=function(){return n.Sizzle===le&&(n.Sizzle=Ie),le},"function"==typeof define&&define.amd?define(function(){return le}):void 0!==_e&&_e.exports?_e.exports=le:n.Sizzle=le}(window)},{}]},{},[2]);
+}();

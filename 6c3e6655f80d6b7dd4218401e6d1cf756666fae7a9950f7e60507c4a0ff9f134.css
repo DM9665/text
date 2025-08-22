@@ -1,0 +1,3524 @@
+@charset "UTF-8";
+/*
+  sass で記載しています
+  cssへのコンパイルは以下のツール等を利用して下さい
+  ・Webツール： SassMeister https://www.sassmeister.com/
+  ・VSCode拡張機能： LiveSassCompiler 
+*/
+html {
+  font-size: 16px;
+}
+html:not(.wf-active, .loading-delay) #app_webview > .i-main-container {
+  visibility: hidden;
+  opacity: 0;
+}
+html:not(.wf-active, .loading-delay) #app_webview:after {
+  position: absolute;
+  content: "";
+  visibility: visible;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%);
+  width: 60px;
+  aspect-ratio: 2;
+  --_g: no-repeat radial-gradient(circle closest-side, #ae9c7c 90%, transparent);
+  background: var(--_g) 0% 50%, var(--_g) 50% 50%, var(--_g) 100% 50%;
+  background-size: 33.3333333333% 50%;
+  animation: l3 1s infinite linear;
+}
+@keyframes l3 {
+  20% {
+    background-position: 0% 0%, 50% 50%, 100% 50%;
+  }
+  40% {
+    background-position: 0% 100%, 50% 0%, 100% 50%;
+  }
+  60% {
+    background-position: 0% 50%, 50% 100%, 100% 0%;
+  }
+  80% {
+    background-position: 0% 50%, 50% 50%, 100% 100%;
+  }
+}
+
+#app_webview {
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  --font-size-xlarge: 1.8rem;
+  --font-size-large: 1.5rem;
+  --font-size-base: 1.3rem;
+  --font-size-base2: 1.2rem;
+  --font-size-base3: 1.1rem;
+  --font-size-small: 0.9rem;
+  --font-size-xsmall: 0.8rem;
+  font-size: var(--font-size-base);
+  line-height: 1.5em;
+  font-family: "Zen Kaku Gothic Antique", "Noto Sans JP", sans-serif;
+  color: #5b4c36;
+}
+#app_webview .common-scroll {
+  overflow: auto;
+  height: 100%;
+}
+#app_webview .common-scroll.simplebar-scrollable-y {
+  padding-right: 24px !important;
+}
+#app_webview .simplebar-track:before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  bottom: 8px;
+  right: 8px;
+  background: #ada197;
+  border-radius: 8px;
+}
+#app_webview .simplebar-track.simplebar-vertical,
+#app_webview .simplebar-track.simplebar-vertical .simplebar-scrollbar {
+  width: 24px;
+}
+#app_webview .simplebar-track.simplebar-horizontal,
+#app_webview .simplebar-track.simplebar-horizontal .simplebar-scrollbar {
+  height: 24px;
+}
+#app_webview .simplebar-scrollbar:before {
+  top: 10px;
+  left: 10px;
+  bottom: 10px;
+  right: 10px;
+  opacity: 1;
+  background: #f5f2ec;
+  border-radius: 4px;
+  transition-property: filter;
+}
+#app_webview .simplebar-scrollbar.simplebar-hover:before {
+  filter: brightness(1.2);
+}
+#app_webview > .i-main-container {
+  width: calc(100% - 16px);
+  max-width: 1280px;
+  height: calc(100% - 16px);
+  margin: 8px auto;
+  transition: opacity 0.3s;
+}
+#app_webview .page-home-bottom,
+#app_webview iframe {
+  width: calc(100% + 16px) !important;
+  height: calc(100% + 16px) !important;
+  margin: -8px -8px;
+}
+#app_webview.page-is-frame > .i-main-container {
+  border-radius: 8px;
+  border: 1px solid #e2dcd6;
+  box-sizing: border-box;
+  box-shadow: 0 2px 2px rgba(137, 114, 91, 0.5) inset;
+  background: rgba(255, 255, 255, 0.5);
+}
+#app_webview.page-is-frame-dark > .i-main-container {
+  border-radius: 8px;
+  border: 1px solid #e2dcd6;
+  box-sizing: border-box;
+  box-shadow: 0 2px 2px rgba(137, 114, 91, 0.5) inset;
+  background: rgba(200, 192, 184, 0.5);
+}
+#app_webview:not(.i-off-padding) > .i-main-container {
+  padding: 8px;
+}
+#app_webview .common-tab-group .common-tab-trigger,
+#app_webview .common-tab-group .common-tab-content {
+  display: none;
+}
+#app_webview .common-tab-group .common-tab-button-list > li .common-tab-button {
+  display: block;
+  margin: 0 4px;
+  font-size: var(--font-size-small);
+  font-weight: bold;
+  text-align: center;
+}
+#app_webview .common-tab-group .common-tab-button-list > li .common-tab-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 180px;
+  height: 52px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--button-w180);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+}
+#app_webview .common-tab-group .common-tab-button-list > li:nth-of-type(1):nth-last-of-type(2) .common-tab-button, #app_webview .common-tab-group .common-tab-button-list > li:nth-of-type(2):nth-last-of-type(1) .common-tab-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 266px;
+  height: 52px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--button-w266);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+}
+#app_webview .common-tab-group .common-tab-trigger[data-tab-id=tab0]:checked ~ .common-tab-button-list > li .common-tab-button[data-tab-id=tab0] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 180px;
+  height: 52px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--button-w180);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--button-w180-active);
+}
+#app_webview .common-tab-group .common-tab-trigger[data-tab-id=tab0]:checked ~ .common-tab-button-list > li:nth-of-type(1):nth-last-of-type(2) .common-tab-button[data-tab-id=tab0], #app_webview .common-tab-group .common-tab-trigger[data-tab-id=tab0]:checked ~ .common-tab-button-list > li:nth-of-type(2):nth-last-of-type(1) .common-tab-button[data-tab-id=tab0] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 266px;
+  height: 52px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--button-w266);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--button-w266-active);
+}
+#app_webview .common-tab-group .common-tab-trigger[data-tab-id=tab0]:checked ~ .common-tab-content-list .common-tab-content[data-tab-id=tab0] {
+  display: block;
+}
+#app_webview .common-tab-group .common-tab-trigger[data-tab-id=tab1]:checked ~ .common-tab-button-list > li .common-tab-button[data-tab-id=tab1] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 180px;
+  height: 52px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--button-w180);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--button-w180-active);
+}
+#app_webview .common-tab-group .common-tab-trigger[data-tab-id=tab1]:checked ~ .common-tab-button-list > li:nth-of-type(1):nth-last-of-type(2) .common-tab-button[data-tab-id=tab1], #app_webview .common-tab-group .common-tab-trigger[data-tab-id=tab1]:checked ~ .common-tab-button-list > li:nth-of-type(2):nth-last-of-type(1) .common-tab-button[data-tab-id=tab1] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 266px;
+  height: 52px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--button-w266);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--button-w266-active);
+}
+#app_webview .common-tab-group .common-tab-trigger[data-tab-id=tab1]:checked ~ .common-tab-content-list .common-tab-content[data-tab-id=tab1] {
+  display: block;
+}
+#app_webview .common-tab-group .common-tab-trigger[data-tab-id=tab2]:checked ~ .common-tab-button-list > li .common-tab-button[data-tab-id=tab2] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 180px;
+  height: 52px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--button-w180);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--button-w180-active);
+}
+#app_webview .common-tab-group .common-tab-trigger[data-tab-id=tab2]:checked ~ .common-tab-button-list > li:nth-of-type(1):nth-last-of-type(2) .common-tab-button[data-tab-id=tab2], #app_webview .common-tab-group .common-tab-trigger[data-tab-id=tab2]:checked ~ .common-tab-button-list > li:nth-of-type(2):nth-last-of-type(1) .common-tab-button[data-tab-id=tab2] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 266px;
+  height: 52px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--button-w266);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--button-w266-active);
+}
+#app_webview .common-tab-group .common-tab-trigger[data-tab-id=tab2]:checked ~ .common-tab-content-list .common-tab-content[data-tab-id=tab2] {
+  display: block;
+}
+#app_webview .common-tab-group .common-tab-trigger[data-tab-id=tab3]:checked ~ .common-tab-button-list > li .common-tab-button[data-tab-id=tab3] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 180px;
+  height: 52px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--button-w180);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--button-w180-active);
+}
+#app_webview .common-tab-group .common-tab-trigger[data-tab-id=tab3]:checked ~ .common-tab-button-list > li:nth-of-type(1):nth-last-of-type(2) .common-tab-button[data-tab-id=tab3], #app_webview .common-tab-group .common-tab-trigger[data-tab-id=tab3]:checked ~ .common-tab-button-list > li:nth-of-type(2):nth-last-of-type(1) .common-tab-button[data-tab-id=tab3] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 266px;
+  height: 52px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--button-w266);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--button-w266-active);
+}
+#app_webview .common-tab-group .common-tab-trigger[data-tab-id=tab3]:checked ~ .common-tab-content-list .common-tab-content[data-tab-id=tab3] {
+  display: block;
+}
+#app_webview .common-tab-group .common-tab-trigger[data-tab-id=tab4]:checked ~ .common-tab-button-list > li .common-tab-button[data-tab-id=tab4] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 180px;
+  height: 52px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--button-w180);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--button-w180-active);
+}
+#app_webview .common-tab-group .common-tab-trigger[data-tab-id=tab4]:checked ~ .common-tab-button-list > li:nth-of-type(1):nth-last-of-type(2) .common-tab-button[data-tab-id=tab4], #app_webview .common-tab-group .common-tab-trigger[data-tab-id=tab4]:checked ~ .common-tab-button-list > li:nth-of-type(2):nth-last-of-type(1) .common-tab-button[data-tab-id=tab4] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 266px;
+  height: 52px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--button-w266);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--button-w266-active);
+}
+#app_webview .common-tab-group .common-tab-trigger[data-tab-id=tab4]:checked ~ .common-tab-content-list .common-tab-content[data-tab-id=tab4] {
+  display: block;
+}
+#app_webview .common-tab-group .common-tab-trigger[data-tab-id=tab5]:checked ~ .common-tab-button-list > li .common-tab-button[data-tab-id=tab5] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 180px;
+  height: 52px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--button-w180);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--button-w180-active);
+}
+#app_webview .common-tab-group .common-tab-trigger[data-tab-id=tab5]:checked ~ .common-tab-button-list > li:nth-of-type(1):nth-last-of-type(2) .common-tab-button[data-tab-id=tab5], #app_webview .common-tab-group .common-tab-trigger[data-tab-id=tab5]:checked ~ .common-tab-button-list > li:nth-of-type(2):nth-last-of-type(1) .common-tab-button[data-tab-id=tab5] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 266px;
+  height: 52px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--button-w266);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--button-w266-active);
+}
+#app_webview .common-tab-group .common-tab-trigger[data-tab-id=tab5]:checked ~ .common-tab-content-list .common-tab-content[data-tab-id=tab5] {
+  display: block;
+}
+#app_webview .common-tab-group .common-tab-trigger[data-tab-id=tab6]:checked ~ .common-tab-button-list > li .common-tab-button[data-tab-id=tab6] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 180px;
+  height: 52px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--button-w180);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--button-w180-active);
+}
+#app_webview .common-tab-group .common-tab-trigger[data-tab-id=tab6]:checked ~ .common-tab-button-list > li:nth-of-type(1):nth-last-of-type(2) .common-tab-button[data-tab-id=tab6], #app_webview .common-tab-group .common-tab-trigger[data-tab-id=tab6]:checked ~ .common-tab-button-list > li:nth-of-type(2):nth-last-of-type(1) .common-tab-button[data-tab-id=tab6] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 266px;
+  height: 52px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--button-w266);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--button-w266-active);
+}
+#app_webview .common-tab-group .common-tab-trigger[data-tab-id=tab6]:checked ~ .common-tab-content-list .common-tab-content[data-tab-id=tab6] {
+  display: block;
+}
+#app_webview .common-tab-group .common-tab-trigger[data-tab-id=tab7]:checked ~ .common-tab-button-list > li .common-tab-button[data-tab-id=tab7] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 180px;
+  height: 52px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--button-w180);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--button-w180-active);
+}
+#app_webview .common-tab-group .common-tab-trigger[data-tab-id=tab7]:checked ~ .common-tab-button-list > li:nth-of-type(1):nth-last-of-type(2) .common-tab-button[data-tab-id=tab7], #app_webview .common-tab-group .common-tab-trigger[data-tab-id=tab7]:checked ~ .common-tab-button-list > li:nth-of-type(2):nth-last-of-type(1) .common-tab-button[data-tab-id=tab7] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 266px;
+  height: 52px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--button-w266);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--button-w266-active);
+}
+#app_webview .common-tab-group .common-tab-trigger[data-tab-id=tab7]:checked ~ .common-tab-content-list .common-tab-content[data-tab-id=tab7] {
+  display: block;
+}
+#app_webview .common-tab-group .common-tab-trigger[data-tab-id=tab8]:checked ~ .common-tab-button-list > li .common-tab-button[data-tab-id=tab8] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 180px;
+  height: 52px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--button-w180);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--button-w180-active);
+}
+#app_webview .common-tab-group .common-tab-trigger[data-tab-id=tab8]:checked ~ .common-tab-button-list > li:nth-of-type(1):nth-last-of-type(2) .common-tab-button[data-tab-id=tab8], #app_webview .common-tab-group .common-tab-trigger[data-tab-id=tab8]:checked ~ .common-tab-button-list > li:nth-of-type(2):nth-last-of-type(1) .common-tab-button[data-tab-id=tab8] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 266px;
+  height: 52px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--button-w266);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--button-w266-active);
+}
+#app_webview .common-tab-group .common-tab-trigger[data-tab-id=tab8]:checked ~ .common-tab-content-list .common-tab-content[data-tab-id=tab8] {
+  display: block;
+}
+#app_webview .common-tab-group .common-tab-trigger[data-tab-id=tab9]:checked ~ .common-tab-button-list > li .common-tab-button[data-tab-id=tab9] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 180px;
+  height: 52px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--button-w180);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--button-w180-active);
+}
+#app_webview .common-tab-group .common-tab-trigger[data-tab-id=tab9]:checked ~ .common-tab-button-list > li:nth-of-type(1):nth-last-of-type(2) .common-tab-button[data-tab-id=tab9], #app_webview .common-tab-group .common-tab-trigger[data-tab-id=tab9]:checked ~ .common-tab-button-list > li:nth-of-type(2):nth-last-of-type(1) .common-tab-button[data-tab-id=tab9] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 266px;
+  height: 52px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--button-w266);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--button-w266-active);
+}
+#app_webview .common-tab-group .common-tab-trigger[data-tab-id=tab9]:checked ~ .common-tab-content-list .common-tab-content[data-tab-id=tab9] {
+  display: block;
+}
+#app_webview .common-tab-group.i-full {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+}
+#app_webview .common-tab-group.i-full .common-tab-button-list {
+  flex-shrink: 0;
+}
+#app_webview .common-tab-group.i-full .common-tab-content-list {
+  flex-basis: 100%;
+  overflow: hidden;
+}
+#app_webview .common-tab-group .common-tab-button-list {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+#app_webview .common-tab-group .common-tab-content-list {
+  display: flex;
+  flex-direction: column;
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger,
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-content {
+  display: none;
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-button-list > li .common-tab-button {
+  display: block;
+  margin: 0 4px;
+  font-size: var(--font-size-small);
+  font-weight: bold;
+  text-align: center;
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-button-list > li .common-tab-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 234px;
+  height: 54px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w234-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  margin: 0;
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-button-list > li:first-of-type .common-tab-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 234px;
+  height: 54px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w234-left);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  padding-left: 10px;
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-button-list > li:last-of-type .common-tab-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 234px;
+  height: 54px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w234-right);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  padding-right: 10px;
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-button-list > li:first-of-type .common-tab-button, #app_webview .common-tab-group:where(.i-top-group) .common-tab-button-list > li:last-of-type .common-tab-button {
+  width: 244px !important;
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-button-list > li:nth-of-type(1):nth-last-of-type(-n+3) .common-tab-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 224px;
+  height: 44px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w224-left);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-button-list > li:nth-of-type(-n+3):nth-last-of-type(1) .common-tab-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 224px;
+  height: 44px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w224-right);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-button-list > li:nth-of-type(1):nth-last-of-type(-n+3) .common-tab-button, #app_webview .common-tab-group:where(.i-top-group) .common-tab-button-list > li:nth-of-type(-n+3):nth-last-of-type(1) .common-tab-button {
+  width: 234px !important;
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-button-list > li:nth-of-type(2):nth-last-of-type(2) .common-tab-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 224px;
+  height: 44px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w224-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-button-list > li:first-of-type:nth-last-of-type(5) .common-tab-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 126px;
+  height: 44px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w126-left);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-button-list > li:last-of-type:nth-of-type(5) .common-tab-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 126px;
+  height: 44px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w126-right);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-button-list > li:first-of-type:nth-last-of-type(5) .common-tab-button, #app_webview .common-tab-group:where(.i-top-group) .common-tab-button-list > li:last-of-type:nth-of-type(5) .common-tab-button {
+  width: 136px !important;
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-button-list > li:nth-of-type(2):nth-last-of-type(4) .common-tab-button, #app_webview .common-tab-group:where(.i-top-group) .common-tab-button-list > li:nth-of-type(3):nth-last-of-type(3) .common-tab-button, #app_webview .common-tab-group:where(.i-top-group) .common-tab-button-list > li:nth-of-type(4):nth-last-of-type(2) .common-tab-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 126px;
+  height: 44px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w126-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab0]:checked ~ .common-tab-button-list > li .common-tab-button[data-tab-id=tab0] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 234px;
+  height: 54px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w234-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w234-center-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab0]:checked ~ .common-tab-button-list > li:first-of-type .common-tab-button[data-tab-id=tab0] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 234px;
+  height: 54px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w234-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w234-left-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab0]:checked ~ .common-tab-button-list > li:last-of-type .common-tab-button[data-tab-id=tab0] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 234px;
+  height: 54px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w234-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w234-right-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab0]:checked ~ .common-tab-button-list > li:nth-of-type(1):nth-last-of-type(-n+3) .common-tab-button[data-tab-id=tab0] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 224px;
+  height: 44px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w224-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w224-left-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab0]:checked ~ .common-tab-button-list > li:nth-of-type(-n+3):nth-last-of-type(1) .common-tab-button[data-tab-id=tab0] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 224px;
+  height: 44px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w224-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w224-right-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab0]:checked ~ .common-tab-button-list > li:nth-of-type(2):nth-last-of-type(2) .common-tab-button[data-tab-id=tab0] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 224px;
+  height: 44px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w224-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w224-center-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab0]:checked ~ .common-tab-button-list > li:first-of-type:nth-last-of-type(5) .common-tab-button[data-tab-id=tab0] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 126px;
+  height: 44px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w126-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w126-left-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab0]:checked ~ .common-tab-button-list > li:last-of-type:nth-of-type(5) .common-tab-button[data-tab-id=tab0] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 126px;
+  height: 44px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w126-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w126-right-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab0]:checked ~ .common-tab-button-list > li:nth-of-type(2):nth-last-of-type(4) .common-tab-button[data-tab-id=tab0], #app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab0]:checked ~ .common-tab-button-list > li:nth-of-type(3):nth-last-of-type(3) .common-tab-button[data-tab-id=tab0], #app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab0]:checked ~ .common-tab-button-list > li:nth-of-type(4):nth-last-of-type(2) .common-tab-button[data-tab-id=tab0] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 126px;
+  height: 44px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w126-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w126-center-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab0]:checked ~ .common-tab-content-list .common-tab-content[data-tab-id=tab0] {
+  display: block;
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab1]:checked ~ .common-tab-button-list > li .common-tab-button[data-tab-id=tab1] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 234px;
+  height: 54px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w234-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w234-center-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab1]:checked ~ .common-tab-button-list > li:first-of-type .common-tab-button[data-tab-id=tab1] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 234px;
+  height: 54px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w234-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w234-left-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab1]:checked ~ .common-tab-button-list > li:last-of-type .common-tab-button[data-tab-id=tab1] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 234px;
+  height: 54px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w234-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w234-right-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab1]:checked ~ .common-tab-button-list > li:nth-of-type(1):nth-last-of-type(-n+3) .common-tab-button[data-tab-id=tab1] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 224px;
+  height: 44px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w224-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w224-left-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab1]:checked ~ .common-tab-button-list > li:nth-of-type(-n+3):nth-last-of-type(1) .common-tab-button[data-tab-id=tab1] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 224px;
+  height: 44px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w224-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w224-right-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab1]:checked ~ .common-tab-button-list > li:nth-of-type(2):nth-last-of-type(2) .common-tab-button[data-tab-id=tab1] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 224px;
+  height: 44px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w224-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w224-center-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab1]:checked ~ .common-tab-button-list > li:first-of-type:nth-last-of-type(5) .common-tab-button[data-tab-id=tab1] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 126px;
+  height: 44px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w126-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w126-left-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab1]:checked ~ .common-tab-button-list > li:last-of-type:nth-of-type(5) .common-tab-button[data-tab-id=tab1] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 126px;
+  height: 44px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w126-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w126-right-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab1]:checked ~ .common-tab-button-list > li:nth-of-type(2):nth-last-of-type(4) .common-tab-button[data-tab-id=tab1], #app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab1]:checked ~ .common-tab-button-list > li:nth-of-type(3):nth-last-of-type(3) .common-tab-button[data-tab-id=tab1], #app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab1]:checked ~ .common-tab-button-list > li:nth-of-type(4):nth-last-of-type(2) .common-tab-button[data-tab-id=tab1] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 126px;
+  height: 44px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w126-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w126-center-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab1]:checked ~ .common-tab-content-list .common-tab-content[data-tab-id=tab1] {
+  display: block;
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab2]:checked ~ .common-tab-button-list > li .common-tab-button[data-tab-id=tab2] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 234px;
+  height: 54px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w234-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w234-center-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab2]:checked ~ .common-tab-button-list > li:first-of-type .common-tab-button[data-tab-id=tab2] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 234px;
+  height: 54px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w234-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w234-left-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab2]:checked ~ .common-tab-button-list > li:last-of-type .common-tab-button[data-tab-id=tab2] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 234px;
+  height: 54px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w234-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w234-right-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab2]:checked ~ .common-tab-button-list > li:nth-of-type(1):nth-last-of-type(-n+3) .common-tab-button[data-tab-id=tab2] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 224px;
+  height: 44px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w224-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w224-left-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab2]:checked ~ .common-tab-button-list > li:nth-of-type(-n+3):nth-last-of-type(1) .common-tab-button[data-tab-id=tab2] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 224px;
+  height: 44px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w224-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w224-right-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab2]:checked ~ .common-tab-button-list > li:nth-of-type(2):nth-last-of-type(2) .common-tab-button[data-tab-id=tab2] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 224px;
+  height: 44px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w224-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w224-center-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab2]:checked ~ .common-tab-button-list > li:first-of-type:nth-last-of-type(5) .common-tab-button[data-tab-id=tab2] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 126px;
+  height: 44px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w126-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w126-left-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab2]:checked ~ .common-tab-button-list > li:last-of-type:nth-of-type(5) .common-tab-button[data-tab-id=tab2] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 126px;
+  height: 44px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w126-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w126-right-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab2]:checked ~ .common-tab-button-list > li:nth-of-type(2):nth-last-of-type(4) .common-tab-button[data-tab-id=tab2], #app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab2]:checked ~ .common-tab-button-list > li:nth-of-type(3):nth-last-of-type(3) .common-tab-button[data-tab-id=tab2], #app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab2]:checked ~ .common-tab-button-list > li:nth-of-type(4):nth-last-of-type(2) .common-tab-button[data-tab-id=tab2] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 126px;
+  height: 44px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w126-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w126-center-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab2]:checked ~ .common-tab-content-list .common-tab-content[data-tab-id=tab2] {
+  display: block;
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab3]:checked ~ .common-tab-button-list > li .common-tab-button[data-tab-id=tab3] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 234px;
+  height: 54px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w234-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w234-center-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab3]:checked ~ .common-tab-button-list > li:first-of-type .common-tab-button[data-tab-id=tab3] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 234px;
+  height: 54px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w234-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w234-left-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab3]:checked ~ .common-tab-button-list > li:last-of-type .common-tab-button[data-tab-id=tab3] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 234px;
+  height: 54px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w234-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w234-right-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab3]:checked ~ .common-tab-button-list > li:nth-of-type(1):nth-last-of-type(-n+3) .common-tab-button[data-tab-id=tab3] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 224px;
+  height: 44px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w224-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w224-left-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab3]:checked ~ .common-tab-button-list > li:nth-of-type(-n+3):nth-last-of-type(1) .common-tab-button[data-tab-id=tab3] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 224px;
+  height: 44px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w224-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w224-right-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab3]:checked ~ .common-tab-button-list > li:nth-of-type(2):nth-last-of-type(2) .common-tab-button[data-tab-id=tab3] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 224px;
+  height: 44px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w224-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w224-center-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab3]:checked ~ .common-tab-button-list > li:first-of-type:nth-last-of-type(5) .common-tab-button[data-tab-id=tab3] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 126px;
+  height: 44px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w126-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w126-left-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab3]:checked ~ .common-tab-button-list > li:last-of-type:nth-of-type(5) .common-tab-button[data-tab-id=tab3] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 126px;
+  height: 44px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w126-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w126-right-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab3]:checked ~ .common-tab-button-list > li:nth-of-type(2):nth-last-of-type(4) .common-tab-button[data-tab-id=tab3], #app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab3]:checked ~ .common-tab-button-list > li:nth-of-type(3):nth-last-of-type(3) .common-tab-button[data-tab-id=tab3], #app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab3]:checked ~ .common-tab-button-list > li:nth-of-type(4):nth-last-of-type(2) .common-tab-button[data-tab-id=tab3] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 126px;
+  height: 44px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w126-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w126-center-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab3]:checked ~ .common-tab-content-list .common-tab-content[data-tab-id=tab3] {
+  display: block;
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab4]:checked ~ .common-tab-button-list > li .common-tab-button[data-tab-id=tab4] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 234px;
+  height: 54px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w234-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w234-center-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab4]:checked ~ .common-tab-button-list > li:first-of-type .common-tab-button[data-tab-id=tab4] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 234px;
+  height: 54px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w234-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w234-left-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab4]:checked ~ .common-tab-button-list > li:last-of-type .common-tab-button[data-tab-id=tab4] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 234px;
+  height: 54px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w234-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w234-right-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab4]:checked ~ .common-tab-button-list > li:nth-of-type(1):nth-last-of-type(-n+3) .common-tab-button[data-tab-id=tab4] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 224px;
+  height: 44px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w224-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w224-left-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab4]:checked ~ .common-tab-button-list > li:nth-of-type(-n+3):nth-last-of-type(1) .common-tab-button[data-tab-id=tab4] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 224px;
+  height: 44px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w224-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w224-right-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab4]:checked ~ .common-tab-button-list > li:nth-of-type(2):nth-last-of-type(2) .common-tab-button[data-tab-id=tab4] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 224px;
+  height: 44px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w224-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w224-center-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab4]:checked ~ .common-tab-button-list > li:first-of-type:nth-last-of-type(5) .common-tab-button[data-tab-id=tab4] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 126px;
+  height: 44px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w126-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w126-left-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab4]:checked ~ .common-tab-button-list > li:last-of-type:nth-of-type(5) .common-tab-button[data-tab-id=tab4] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 126px;
+  height: 44px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w126-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w126-right-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab4]:checked ~ .common-tab-button-list > li:nth-of-type(2):nth-last-of-type(4) .common-tab-button[data-tab-id=tab4], #app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab4]:checked ~ .common-tab-button-list > li:nth-of-type(3):nth-last-of-type(3) .common-tab-button[data-tab-id=tab4], #app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab4]:checked ~ .common-tab-button-list > li:nth-of-type(4):nth-last-of-type(2) .common-tab-button[data-tab-id=tab4] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 126px;
+  height: 44px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w126-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w126-center-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab4]:checked ~ .common-tab-content-list .common-tab-content[data-tab-id=tab4] {
+  display: block;
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab5]:checked ~ .common-tab-button-list > li .common-tab-button[data-tab-id=tab5] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 234px;
+  height: 54px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w234-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w234-center-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab5]:checked ~ .common-tab-button-list > li:first-of-type .common-tab-button[data-tab-id=tab5] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 234px;
+  height: 54px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w234-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w234-left-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab5]:checked ~ .common-tab-button-list > li:last-of-type .common-tab-button[data-tab-id=tab5] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 234px;
+  height: 54px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w234-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w234-right-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab5]:checked ~ .common-tab-button-list > li:nth-of-type(1):nth-last-of-type(-n+3) .common-tab-button[data-tab-id=tab5] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 224px;
+  height: 44px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w224-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w224-left-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab5]:checked ~ .common-tab-button-list > li:nth-of-type(-n+3):nth-last-of-type(1) .common-tab-button[data-tab-id=tab5] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 224px;
+  height: 44px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w224-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w224-right-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab5]:checked ~ .common-tab-button-list > li:nth-of-type(2):nth-last-of-type(2) .common-tab-button[data-tab-id=tab5] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 224px;
+  height: 44px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w224-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w224-center-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab5]:checked ~ .common-tab-button-list > li:first-of-type:nth-last-of-type(5) .common-tab-button[data-tab-id=tab5] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 126px;
+  height: 44px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w126-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w126-left-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab5]:checked ~ .common-tab-button-list > li:last-of-type:nth-of-type(5) .common-tab-button[data-tab-id=tab5] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 126px;
+  height: 44px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w126-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w126-right-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab5]:checked ~ .common-tab-button-list > li:nth-of-type(2):nth-last-of-type(4) .common-tab-button[data-tab-id=tab5], #app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab5]:checked ~ .common-tab-button-list > li:nth-of-type(3):nth-last-of-type(3) .common-tab-button[data-tab-id=tab5], #app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab5]:checked ~ .common-tab-button-list > li:nth-of-type(4):nth-last-of-type(2) .common-tab-button[data-tab-id=tab5] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 126px;
+  height: 44px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w126-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w126-center-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab5]:checked ~ .common-tab-content-list .common-tab-content[data-tab-id=tab5] {
+  display: block;
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab6]:checked ~ .common-tab-button-list > li .common-tab-button[data-tab-id=tab6] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 234px;
+  height: 54px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w234-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w234-center-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab6]:checked ~ .common-tab-button-list > li:first-of-type .common-tab-button[data-tab-id=tab6] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 234px;
+  height: 54px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w234-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w234-left-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab6]:checked ~ .common-tab-button-list > li:last-of-type .common-tab-button[data-tab-id=tab6] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 234px;
+  height: 54px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w234-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w234-right-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab6]:checked ~ .common-tab-button-list > li:nth-of-type(1):nth-last-of-type(-n+3) .common-tab-button[data-tab-id=tab6] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 224px;
+  height: 44px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w224-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w224-left-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab6]:checked ~ .common-tab-button-list > li:nth-of-type(-n+3):nth-last-of-type(1) .common-tab-button[data-tab-id=tab6] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 224px;
+  height: 44px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w224-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w224-right-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab6]:checked ~ .common-tab-button-list > li:nth-of-type(2):nth-last-of-type(2) .common-tab-button[data-tab-id=tab6] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 224px;
+  height: 44px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w224-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w224-center-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab6]:checked ~ .common-tab-button-list > li:first-of-type:nth-last-of-type(5) .common-tab-button[data-tab-id=tab6] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 126px;
+  height: 44px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w126-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w126-left-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab6]:checked ~ .common-tab-button-list > li:last-of-type:nth-of-type(5) .common-tab-button[data-tab-id=tab6] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 126px;
+  height: 44px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w126-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w126-right-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab6]:checked ~ .common-tab-button-list > li:nth-of-type(2):nth-last-of-type(4) .common-tab-button[data-tab-id=tab6], #app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab6]:checked ~ .common-tab-button-list > li:nth-of-type(3):nth-last-of-type(3) .common-tab-button[data-tab-id=tab6], #app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab6]:checked ~ .common-tab-button-list > li:nth-of-type(4):nth-last-of-type(2) .common-tab-button[data-tab-id=tab6] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 126px;
+  height: 44px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w126-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w126-center-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab6]:checked ~ .common-tab-content-list .common-tab-content[data-tab-id=tab6] {
+  display: block;
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab7]:checked ~ .common-tab-button-list > li .common-tab-button[data-tab-id=tab7] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 234px;
+  height: 54px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w234-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w234-center-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab7]:checked ~ .common-tab-button-list > li:first-of-type .common-tab-button[data-tab-id=tab7] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 234px;
+  height: 54px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w234-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w234-left-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab7]:checked ~ .common-tab-button-list > li:last-of-type .common-tab-button[data-tab-id=tab7] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 234px;
+  height: 54px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w234-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w234-right-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab7]:checked ~ .common-tab-button-list > li:nth-of-type(1):nth-last-of-type(-n+3) .common-tab-button[data-tab-id=tab7] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 224px;
+  height: 44px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w224-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w224-left-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab7]:checked ~ .common-tab-button-list > li:nth-of-type(-n+3):nth-last-of-type(1) .common-tab-button[data-tab-id=tab7] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 224px;
+  height: 44px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w224-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w224-right-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab7]:checked ~ .common-tab-button-list > li:nth-of-type(2):nth-last-of-type(2) .common-tab-button[data-tab-id=tab7] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 224px;
+  height: 44px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w224-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w224-center-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab7]:checked ~ .common-tab-button-list > li:first-of-type:nth-last-of-type(5) .common-tab-button[data-tab-id=tab7] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 126px;
+  height: 44px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w126-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w126-left-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab7]:checked ~ .common-tab-button-list > li:last-of-type:nth-of-type(5) .common-tab-button[data-tab-id=tab7] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 126px;
+  height: 44px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w126-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w126-right-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab7]:checked ~ .common-tab-button-list > li:nth-of-type(2):nth-last-of-type(4) .common-tab-button[data-tab-id=tab7], #app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab7]:checked ~ .common-tab-button-list > li:nth-of-type(3):nth-last-of-type(3) .common-tab-button[data-tab-id=tab7], #app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab7]:checked ~ .common-tab-button-list > li:nth-of-type(4):nth-last-of-type(2) .common-tab-button[data-tab-id=tab7] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 126px;
+  height: 44px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w126-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w126-center-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab7]:checked ~ .common-tab-content-list .common-tab-content[data-tab-id=tab7] {
+  display: block;
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab8]:checked ~ .common-tab-button-list > li .common-tab-button[data-tab-id=tab8] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 234px;
+  height: 54px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w234-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w234-center-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab8]:checked ~ .common-tab-button-list > li:first-of-type .common-tab-button[data-tab-id=tab8] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 234px;
+  height: 54px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w234-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w234-left-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab8]:checked ~ .common-tab-button-list > li:last-of-type .common-tab-button[data-tab-id=tab8] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 234px;
+  height: 54px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w234-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w234-right-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab8]:checked ~ .common-tab-button-list > li:nth-of-type(1):nth-last-of-type(-n+3) .common-tab-button[data-tab-id=tab8] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 224px;
+  height: 44px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w224-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w224-left-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab8]:checked ~ .common-tab-button-list > li:nth-of-type(-n+3):nth-last-of-type(1) .common-tab-button[data-tab-id=tab8] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 224px;
+  height: 44px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w224-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w224-right-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab8]:checked ~ .common-tab-button-list > li:nth-of-type(2):nth-last-of-type(2) .common-tab-button[data-tab-id=tab8] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 224px;
+  height: 44px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w224-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w224-center-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab8]:checked ~ .common-tab-button-list > li:first-of-type:nth-last-of-type(5) .common-tab-button[data-tab-id=tab8] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 126px;
+  height: 44px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w126-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w126-left-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab8]:checked ~ .common-tab-button-list > li:last-of-type:nth-of-type(5) .common-tab-button[data-tab-id=tab8] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 126px;
+  height: 44px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w126-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w126-right-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab8]:checked ~ .common-tab-button-list > li:nth-of-type(2):nth-last-of-type(4) .common-tab-button[data-tab-id=tab8], #app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab8]:checked ~ .common-tab-button-list > li:nth-of-type(3):nth-last-of-type(3) .common-tab-button[data-tab-id=tab8], #app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab8]:checked ~ .common-tab-button-list > li:nth-of-type(4):nth-last-of-type(2) .common-tab-button[data-tab-id=tab8] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 126px;
+  height: 44px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w126-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w126-center-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab8]:checked ~ .common-tab-content-list .common-tab-content[data-tab-id=tab8] {
+  display: block;
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab9]:checked ~ .common-tab-button-list > li .common-tab-button[data-tab-id=tab9] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 234px;
+  height: 54px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w234-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w234-center-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab9]:checked ~ .common-tab-button-list > li:first-of-type .common-tab-button[data-tab-id=tab9] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 234px;
+  height: 54px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w234-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w234-left-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab9]:checked ~ .common-tab-button-list > li:last-of-type .common-tab-button[data-tab-id=tab9] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 234px;
+  height: 54px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w234-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w234-right-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab9]:checked ~ .common-tab-button-list > li:nth-of-type(1):nth-last-of-type(-n+3) .common-tab-button[data-tab-id=tab9] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 224px;
+  height: 44px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w224-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w224-left-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab9]:checked ~ .common-tab-button-list > li:nth-of-type(-n+3):nth-last-of-type(1) .common-tab-button[data-tab-id=tab9] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 224px;
+  height: 44px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w224-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w224-right-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab9]:checked ~ .common-tab-button-list > li:nth-of-type(2):nth-last-of-type(2) .common-tab-button[data-tab-id=tab9] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 224px;
+  height: 44px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w224-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w224-center-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab9]:checked ~ .common-tab-button-list > li:first-of-type:nth-last-of-type(5) .common-tab-button[data-tab-id=tab9] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 126px;
+  height: 44px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w126-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w126-left-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab9]:checked ~ .common-tab-button-list > li:last-of-type:nth-of-type(5) .common-tab-button[data-tab-id=tab9] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 126px;
+  height: 44px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w126-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w126-right-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab9]:checked ~ .common-tab-button-list > li:nth-of-type(2):nth-last-of-type(4) .common-tab-button[data-tab-id=tab9], #app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab9]:checked ~ .common-tab-button-list > li:nth-of-type(3):nth-last-of-type(3) .common-tab-button[data-tab-id=tab9], #app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab9]:checked ~ .common-tab-button-list > li:nth-of-type(4):nth-last-of-type(2) .common-tab-button[data-tab-id=tab9] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 126px;
+  height: 44px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--tab-w126-center);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--tab-w126-center-active);
+}
+#app_webview .common-tab-group:where(.i-top-group) .common-tab-trigger[data-tab-id=tab9]:checked ~ .common-tab-content-list .common-tab-content[data-tab-id=tab9] {
+  display: block;
+}
+#app_webview .common-tab-frame .i-tab-content-window > * {
+  height: 100%;
+}
+#app_webview .common-side-frame {
+  display: flex;
+  height: 100%;
+}
+#app_webview .common-side-frame > .i-list {
+  width: calc(348px + 24px);
+  margin-right: 8px;
+  display: flex;
+  flex-direction: column;
+}
+#app_webview .common-side-frame > .i-list .i-list-content-wrap {
+  padding: 8px 0 40px;
+}
+#app_webview .common-side-frame > .i-detail {
+  flex: 1;
+  display: flex;
+}
+#app_webview .common-side-frame > .i-detail > iframe {
+  width: 100%;
+}
+#app_webview .common-side-frame.i-thin > .i-list {
+  width: calc(266px + 24px);
+}
+#app_webview .common-headline {
+  position: relative;
+  z-index: 0;
+  width: calc(100% - 88px);
+  margin: 0 auto 8px;
+  padding: 1px 8px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  background-color: #ae9c7c;
+  font-size: var(--font-size-large);
+  color: #ffffff;
+  text-align: center;
+}
+#app_webview .common-headline:before, #app_webview .common-headline:after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 40px;
+  height: 24px;
+  margin-top: -12px;
+  background-image: var(--image-headline);
+  background-repeat: no-repeat;
+  background-size: 100%;
+}
+#app_webview .common-headline:before {
+  left: -44px;
+  transform: scaleX(-1);
+}
+#app_webview .common-headline:after {
+  right: -44px;
+}
+#app_webview .common-headline:not(:first-of-type) {
+  margin-top: 16px;
+}
+#app_webview .common-container {
+  width: 93%;
+  margin: auto;
+}
+#app_webview table.common-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 2px;
+}
+#app_webview table.common-table .i-cell-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2px;
+}
+#app_webview table.common-table .i-cell-wrap.i-start {
+  justify-content: flex-start;
+}
+#app_webview table.common-table .i-cell-wrap.i-end {
+  justify-content: flex-end;
+}
+#app_webview table.common-table > thead:first-child tr:first-child th:first-child,
+#app_webview table.common-table > thead:first-child tr:first-child td:first-child,
+#app_webview table.common-table > tbody:first-child tr:first-child th:first-child,
+#app_webview table.common-table > tbody:first-child tr:first-child td:first-child {
+  border-top-left-radius: 8px;
+}
+#app_webview table.common-table > thead:first-child tr:first-child th:last-child,
+#app_webview table.common-table > thead:first-child tr:first-child td:last-child,
+#app_webview table.common-table > tbody:first-child tr:first-child th:last-child,
+#app_webview table.common-table > tbody:first-child tr:first-child td:last-child {
+  border-top-right-radius: 8px;
+}
+#app_webview table.common-table > thead:last-child tr:last-child th:first-child,
+#app_webview table.common-table > thead:last-child tr:last-child td:first-child,
+#app_webview table.common-table > tbody:last-child tr:last-child th:first-child,
+#app_webview table.common-table > tbody:last-child tr:last-child td:first-child {
+  border-bottom-left-radius: 8px;
+}
+#app_webview table.common-table > thead:last-child tr:last-child th:last-child,
+#app_webview table.common-table > thead:last-child tr:last-child td:last-child,
+#app_webview table.common-table > tbody:last-child tr:last-child th:last-child,
+#app_webview table.common-table > tbody:last-child tr:last-child td:last-child {
+  border-bottom-right-radius: 8px;
+}
+#app_webview table.common-table th,
+#app_webview table.common-table td {
+  overflow: hidden;
+  vertical-align: middle;
+}
+#app_webview table.common-table th {
+  padding: 0.2em 2em;
+  background-color: #766951;
+  color: #ffffff;
+}
+#app_webview table.common-table td {
+  background-color: #ffffff;
+}
+#app_webview .common-rarity {
+  display: inline-flex;
+  position: relative;
+  width: fit-content;
+  align-items: center;
+}
+#app_webview .common-rarity img {
+  height: inherit;
+  max-height: 100%;
+}
+#app_webview .common-rarity .i-pickup {
+  padding-top: 2%;
+  box-sizing: border-box;
+}
+#app_webview .common-notice > li {
+  display: flex;
+}
+#app_webview .common-notice > li::before {
+  content: "※";
+  display: inline-block;
+  margin-right: 0.5em;
+}
+#app_webview .common-any-html-area {
+  padding-bottom: 40px;
+  font-size: var(--font-size-base2);
+  line-height: 1.5em;
+}
+#app_webview .common-any-html-area > * {
+  margin-bottom: 8px;
+}
+#app_webview .common-any-html-area h1 {
+  position: relative;
+  z-index: 0;
+  width: calc(100% - 88px);
+  margin: 0 auto 8px;
+  padding: 1px 8px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  background-color: #ae9c7c;
+  font-size: var(--font-size-large);
+  color: #ffffff;
+  text-align: center;
+  margin-top: 16px;
+  margin-bottom: 12px;
+  font-size: var(--font-size-base);
+}
+#app_webview .common-any-html-area h1:before, #app_webview .common-any-html-area h1:after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 40px;
+  height: 24px;
+  margin-top: -12px;
+  background-image: var(--image-headline);
+  background-repeat: no-repeat;
+  background-size: 100%;
+}
+#app_webview .common-any-html-area h1:before {
+  left: -44px;
+  transform: scaleX(-1);
+}
+#app_webview .common-any-html-area h1:after {
+  right: -44px;
+}
+#app_webview .common-any-html-area h1:not(:first-of-type) {
+  margin-top: 16px;
+}
+#app_webview .common-any-html-area h2 {
+  margin-top: 12px;
+  margin-bottom: 8px;
+  border-bottom: 2px solid #766951;
+  font-size: var(--font-size-base);
+  font-weight: bold;
+}
+#app_webview .common-any-html-area h3 {
+  margin-top: 12px;
+  margin-bottom: 4px;
+  font-weight: bold;
+}
+#app_webview .common-any-html-area h3:before {
+  content: "■";
+  margin-right: 4px;
+}
+#app_webview .common-any-html-area ul:not(.common-notice) {
+  list-style: disc;
+}
+#app_webview .common-any-html-area ul:not(.common-notice) > li {
+  margin-left: 1.5em;
+}
+#app_webview .common-any-html-area ol {
+  list-style: decimal;
+}
+#app_webview .common-any-html-area ol > li {
+  margin-left: 1.5em;
+}
+#app_webview .common-any-html-area table td, #app_webview .common-any-html-area table th {
+  padding: 0.2em 0.6em;
+}
+#app_webview .common-any-html-area hr {
+  margin: 8px 0;
+  border: none;
+  border-top: 1px solid #5b4c36;
+}
+#app_webview .common-any-html-area hr.dots {
+  border-top: 1px dotted #5b4c36;
+}
+#app_webview .common-any-html-area p {
+  margin: 12px 0;
+}
+#app_webview .common-any-html-area .align-center {
+  text-align: center;
+}
+#app_webview .common-any-html-area .align-start {
+  text-align: start;
+}
+#app_webview .common-any-html-area .align-end {
+  text-align: end;
+}
+#app_webview .common-any-html-area em {
+  font-weight: bold;
+  font-style: normal;
+}
+#app_webview .common-any-html-area strong {
+  font-weight: bold;
+  color: #297ee8;
+}
+#app_webview .common-any-html-area a {
+  display: inline-block;
+  text-decoration: underline;
+  text-decoration-color: #766951;
+  padding: 0 0.2em;
+}
+#app_webview .common-any-html-area .text-note {
+  font-size: var(--font-size-xsmall);
+  color: #757474;
+}
+#app_webview .common-any-html-area .caution {
+  color: #ff0000;
+}
+#app_webview .common-any-html-area dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+}
+#app_webview .common-any-html-area dl dt {
+  grid-column: 1;
+  font-weight: normal;
+  margin-right: 1em;
+}
+#app_webview .common-any-html-area dl dd {
+  grid-column: 2;
+}
+#app_webview .common-any-html-area .space {
+  height: 4px;
+  margin: 0;
+}
+#app_webview .common-any-html-area .space1 {
+  height: 4px;
+  margin: 0;
+}
+#app_webview .common-any-html-area .space2 {
+  height: 8px;
+  margin: 0;
+}
+#app_webview .common-any-html-area .space3 {
+  height: 12px;
+  margin: 0;
+}
+#app_webview .common-any-html-area .space4 {
+  height: 16px;
+  margin: 0;
+}
+#app_webview .common-any-html-area .space5 {
+  height: 20px;
+  margin: 0;
+}
+#app_webview .common-any-html-area .space6 {
+  height: 24px;
+  margin: 0;
+}
+#app_webview .common-any-html-area .space7 {
+  height: 28px;
+  margin: 0;
+}
+#app_webview .common-any-html-area .space8 {
+  height: 32px;
+  margin: 0;
+}
+#app_webview .common-any-html-area .space9 {
+  height: 36px;
+  margin: 0;
+}
+#app_webview .common-any-html-area .space10 {
+  height: 40px;
+  margin: 0;
+}
+#app_webview .common-any-html-area .character-data .info-name,
+#app_webview .common-any-html-area .character-data .info-about {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#app_webview .common-any-html-area .character-data .info-name {
+  position: relative;
+  box-sizing: border-box;
+  padding: 0;
+  z-index: 0;
+  padding: 8px 16px;
+}
+#app_webview .common-any-html-area .character-data .info-name:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0px;
+  right: 0;
+  border-image-source: var(--bg-window-main-tone);
+  border-image-slice: 16 16 16 16 fill;
+  border-image-width: 18px 18px 18px 18px;
+  z-index: -1;
+  pointer-events: none;
+}
+#app_webview .common-any-html-area .character-data .info-name .name {
+  font-size: var(--font-size-base);
+  font-weight: bold;
+}
+#app_webview .common-any-html-area .character-data .info-name .rare {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+#app_webview .common-any-html-area .character-data .info-name .engage-icon {
+  display: block;
+  height: 24px;
+  margin-right: 8px;
+}
+#app_webview .common-any-html-area .character-data .info-about {
+  display: flex;
+  justify-content: center;
+  margin: 4px 0;
+}
+#app_webview .common-any-html-area .character-data .info-about > * {
+  display: flex;
+  align-items: center;
+  min-width: 130px;
+  border-radius: 999px;
+  margin: 0 8px;
+  text-align: center;
+  line-height: 30px;
+  color: #ffffff;
+  background: #2b3248;
+}
+#app_webview .common-any-html-area .character-data .info-about > * > img {
+  width: 30px;
+  height: 30px;
+}
+#app_webview .common-any-html-area .character-data .info-about > * .name {
+  flex: 1;
+  padding: 0px 4px;
+}
+#app_webview .common-any-html-area .character-data .text {
+  margin: 4px 0;
+}
+#app_webview .common-any-html-area .character-data .info-detail {
+  display: flex;
+}
+#app_webview .common-any-html-area .character-data .info-detail .info-detail-headline {
+  width: max-content;
+  max-width: 100%;
+  margin: 0 auto 8px;
+  font-weight: bold;
+  text-align: center;
+  padding: 0 30px;
+}
+#app_webview .common-any-html-area .character-data .info-detail .info-detail-headline:after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 8px;
+  border-image-source: var(--line);
+  border-image-slice: 0 26 fill;
+  border-image-width: 0 26px;
+}
+#app_webview .common-any-html-area .character-data .info-detail .info-detail-headline:after {
+  width: calc(100% + 60px);
+  margin: 0 -30px;
+}
+#app_webview .common-any-html-area .character-data .info-detail > .left {
+  margin-right: 12px;
+  max-width: 45%;
+  min-width: 280px;
+  flex-basis: 344px;
+  flex-shrink: 0;
+}
+#app_webview .common-any-html-area .character-data .info-detail > .left > * + * {
+  margin-top: 4px;
+}
+#app_webview .common-any-html-area .character-data .info-detail > .left .image img {
+  width: 100%;
+}
+#app_webview .common-any-html-area .character-data .info-detail > .left .point {
+  border-radius: 8px;
+  padding: 16px 8px;
+  background: #cbbcaa;
+  font-size: var(--font-size-base3);
+  line-height: 1.3em;
+}
+#app_webview .common-any-html-area .character-data .info-detail > .right {
+  flex-basis: 100%;
+}
+#app_webview .common-any-html-area .character-data .info-detail > .right > * + * {
+  margin-top: 8px;
+}
+#app_webview .common-any-html-area .character-data .info-detail > .right .status {
+  position: relative;
+  box-sizing: border-box;
+  padding: 0;
+  z-index: 0;
+  padding: 12px 24px;
+}
+#app_webview .common-any-html-area .character-data .info-detail > .right .status:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0px;
+  right: 0;
+  border-image-source: var(--bg-window-main-tone);
+  border-image-slice: 16 16 16 16 fill;
+  border-image-width: 18px 18px 18px 18px;
+  z-index: -1;
+  pointer-events: none;
+}
+#app_webview .common-any-html-area .character-data .info-detail > .right .status dl {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  width: 75%;
+  margin: 0 auto;
+}
+#app_webview .common-any-html-area .character-data .info-detail > .right .status dl:after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(118, 105, 81, 0) 0%, #766951 30px, #766951 calc(100% - 30px), rgba(118, 105, 81, 0) 100%);
+  opacity: 0.5;
+}
+#app_webview .common-any-html-area .character-data .info-detail > .right .status dl > dt,
+#app_webview .common-any-html-area .character-data .info-detail > .right .status dl > dd {
+  padding: 0;
+}
+#app_webview .common-any-html-area .character-data .info-detail > .right .status dl > dt {
+  min-width: 4em;
+  margin-right: 0;
+  text-align: left;
+}
+#app_webview .common-any-html-area .character-data .info-detail > .right .status dl > dd {
+  flex: 1;
+  font-weight: bold;
+  text-align: right;
+}
+#app_webview .common-any-html-area .character-data .info-detail > .right .status dl:last-of-type, #app_webview .common-any-html-area .character-data .info-detail > .right .status dl.total {
+  margin-bottom: 8px;
+}
+#app_webview .common-any-html-area .character-data .info-detail > .right .status dl.total {
+  align-items: flex-end;
+}
+#app_webview .common-any-html-area .character-data .info-detail > .right .status dl.total > dt {
+  font-weight: bold;
+}
+#app_webview .common-any-html-area .character-data .info-detail > .right .status dl.total > dd {
+  font-size: var(--font-size-xlarge);
+  color: #f88e30;
+  line-height: 1.2;
+}
+#app_webview .common-any-html-area .character-data .info-detail > .right .attribute-rate {
+  position: relative;
+  box-sizing: border-box;
+  padding: 0;
+  z-index: 0;
+  padding: 12px 24px;
+  text-align: center;
+}
+#app_webview .common-any-html-area .character-data .info-detail > .right .attribute-rate:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0px;
+  right: 0;
+  border-image-source: var(--bg-window-main-tone);
+  border-image-slice: 16 16 16 16 fill;
+  border-image-width: 18px 18px 18px 18px;
+  z-index: -1;
+  pointer-events: none;
+}
+#app_webview .common-any-html-area .character-data .info-detail > .right .attribute-rate > span {
+  display: inline-block;
+  min-width: 3em;
+  margin: 0 4px;
+  padding-top: 30px;
+  line-height: 1.3em;
+  text-align: center;
+  font-weight: bold;
+  font-size: var(--font-size-base3);
+  background-size: 30px;
+  background-repeat: no-repeat;
+  background-position: 50% 0;
+}
+#app_webview .common-any-html-area .character-data .info-detail > .right .attribute-rate > span.attribute-1 {
+  background-image: var(--image-attribute-1);
+}
+#app_webview .common-any-html-area .character-data .info-detail > .right .attribute-rate > span.attribute-2 {
+  background-image: var(--image-attribute-2);
+}
+#app_webview .common-any-html-area .character-data .info-detail > .right .attribute-rate > span.attribute-3 {
+  background-image: var(--image-attribute-3);
+}
+#app_webview .common-any-html-area .character-data .info-detail > .right .attribute-rate > span.attribute-4 {
+  background-image: var(--image-attribute-4);
+}
+#app_webview .common-any-html-area .character-data .info-detail > .right .attribute-rate > span.attribute-5 {
+  background-image: var(--image-attribute-5);
+}
+#app_webview .common-any-html-area .character-data .info-detail > .right .skill {
+  position: relative;
+  box-sizing: border-box;
+  padding: 0;
+  z-index: 0;
+  padding: 12px 24px;
+}
+#app_webview .common-any-html-area .character-data .info-detail > .right .skill:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0px;
+  right: 0;
+  border-image-source: var(--bg-window-main-tone);
+  border-image-slice: 16 16 16 16 fill;
+  border-image-width: 18px 18px 18px 18px;
+  z-index: -1;
+  pointer-events: none;
+}
+#app_webview .common-any-html-area .character-data .info-detail > .right .skill > ul {
+  list-style: none;
+}
+#app_webview .common-any-html-area .character-data .info-detail > .right .skill > ul > li {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 8px 0;
+}
+#app_webview .common-any-html-area .character-data .info-detail > .right .skill > ul > li:not(:last-child):after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(118, 105, 81, 0) 0%, #766951 30px, #766951 calc(100% - 30px), rgba(118, 105, 81, 0) 100%);
+  opacity: 0.5;
+}
+#app_webview .common-any-html-area .character-data .info-detail > .right .skill > ul > li:not(:last-child):after {
+  margin-top: 8px;
+}
+#app_webview .common-any-html-area .character-data .info-detail > .right .skill > ul > li > .skill-icon {
+  width: 62px;
+  margin-right: 8px;
+}
+#app_webview .common-any-html-area .character-data .info-detail > .right .skill > ul > li > .skill-icon > img {
+  width: 100%;
+}
+#app_webview .common-any-html-area .character-data .info-detail > .right .skill > ul > li > .skill-detail {
+  flex: 1;
+}
+#app_webview .common-any-html-area .character-data .info-detail > .right .skill > ul > li > .skill-detail .skill-category {
+  width: 140px;
+  margin-left: auto;
+  border-radius: 6px 0 6px 0;
+  text-align: center;
+  font-size: var(--font-size-small);
+  line-height: 1.6;
+  color: #ffffff;
+  background: #766951;
+}
+#app_webview .common-any-html-area .character-data .info-detail > .right .skill > ul > li > .skill-detail .skill-category.leader {
+  background: #e659a5;
+}
+#app_webview .common-any-html-area .character-data .info-detail > .right .skill > ul > li > .skill-detail .skill-category.active {
+  background: #5d69c0;
+}
+#app_webview .common-any-html-area .character-data .info-detail > .right .skill > ul > li > .skill-detail .skill-category.support {
+  background: #467258;
+}
+#app_webview .common-any-html-area .character-data .info-detail > .right .skill > ul > li > .skill-detail .skill-name {
+  margin: 2px 0;
+  font-weight: bold;
+}
+#app_webview .common-any-html-area .character-data .info-detail > .right .skill > ul > li > .skill-detail .skill-name:after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(118, 105, 81, 0) 0%, #766951 30px, #766951 calc(100% - 30px), rgba(118, 105, 81, 0) 100%);
+  opacity: 0.5;
+}
+#app_webview .common-any-html-area .character-data .info-detail > .right .skill > ul > li > .skill-detail .skill-detail {
+  font-size: var(--font-size-small);
+  line-height: 1.4;
+}
+#app_webview .common-icon-enchant-rank {
+  display: inline-block;
+  width: 71px;
+  height: 24px;
+  vertical-align: middle;
+  background-size: 75px;
+  background-position: 50% 50%;
+}
+#app_webview .common-icon-enchant-rank.id-1 {
+  background-image: var(--enchant-rank1);
+}
+#app_webview .common-icon-enchant-rank.id-2 {
+  background-image: var(--enchant-rank2);
+}
+#app_webview .common-icon-enchant-rank.id-3 {
+  background-image: var(--enchant-rank3);
+}
+#app_webview .common-icon-enchant-rank.id-4 {
+  background-image: var(--enchant-rank4);
+}
+#app_webview .page-gacha-stepup {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+#app_webview .page-gacha-stepup > .common-tab-button-list {
+  flex-shrink: 0;
+}
+#app_webview .page-gacha-stepup > .common-tab-content-list {
+  flex-basis: 100%;
+  min-height: 0;
+}
+#app_webview .page-gacha-rate-info .common-notice {
+  font-size: var(--font-size-small);
+  color: #757474;
+}
+#app_webview .page-gacha-rare-table td,
+#app_webview .page-gacha-chara-table td {
+  padding: 0 12px;
+}
+#app_webview .page-gacha-rare-table {
+  table-layout: fixed;
+}
+#app_webview .page-gacha-rare-table th {
+  font-size: var(--font-size-base3);
+}
+#app_webview .page-gacha-rare-table th,
+#app_webview .page-gacha-rare-table td {
+  text-align: center;
+}
+#app_webview .page-gacha-rare-table th:first-of-type,
+#app_webview .page-gacha-rare-table td:first-of-type {
+  width: 250px;
+}
+#app_webview .page-gacha-rare-table th:first-of-type .i-cell-wrap,
+#app_webview .page-gacha-rare-table td:first-of-type .i-cell-wrap {
+  justify-content: left;
+}
+#app_webview .page-gacha-chara-table {
+  margin-bottom: 8px;
+}
+#app_webview .page-gacha-chara-table thead .common-rarity {
+  width: 100px;
+  justify-content: center;
+}
+#app_webview .page-gacha-chara-table thead .common-rarity .i-pickup {
+  position: absolute;
+  left: 100%;
+}
+#app_webview .page-gacha-chara-table td.i-category {
+  width: 180px;
+}
+#app_webview .page-gacha-chara-table td.i-attribute {
+  width: 70px;
+}
+#app_webview .page-gacha-chara-table td.i-rate {
+  width: 180px;
+  text-align: center;
+}
+#app_webview .page-gacha-chara-table.i-pickup td.i-rate {
+  position: relative;
+  color: #ff0000;
+}
+#app_webview .page-gacha-chara-table.i-pickup td.i-rate .i-wrap {
+  position: relative;
+  display: inline-block;
+}
+#app_webview .page-gacha-chara-table.i-pickup td.i-rate .i-wrap img {
+  position: absolute;
+  left: 100%;
+}
+#app_webview .page-enchant {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+#app_webview .page-enchant > .common-tab-button-list {
+  flex-shrink: 0;
+}
+#app_webview .page-enchant > .common-tab-content-list {
+  flex-basis: 100%;
+  min-height: 0;
+}
+#app_webview .enchants-list-container {
+  border-radius: 8px;
+  border: 1px solid #e2dcd6;
+  box-sizing: border-box;
+  box-shadow: 0 2px 2px rgba(137, 114, 91, 0.5) inset;
+  background: rgba(200, 192, 184, 0.5);
+  padding: 0 24px;
+}
+#app_webview .enchants-list {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 8px 0;
+  font-size: var(--font-size-base3);
+}
+#app_webview .enchants-list > li {
+  width: calc(50% - 16px);
+  margin: 4px 8px;
+  border-radius: 4px;
+  border: 2px solid #aaa49f;
+  padding: 6px 12px;
+  background: #ffffff;
+  word-break: break-all;
+}
+#app_webview .enchants-list > li > .about {
+  display: flex;
+  align-items: center;
+}
+#app_webview .enchants-list > li > .about .lv {
+  display: flex;
+  margin-left: auto;
+  color: #ffffff;
+  line-height: 100%;
+}
+#app_webview .enchants-list > li > .about .lv dt,
+#app_webview .enchants-list > li > .about .lv dd {
+  position: relative;
+  border-radius: 4px;
+  padding: 2px 16px;
+}
+#app_webview .enchants-list > li > .about .lv dt {
+  z-index: 1;
+  font-weight: initial;
+  background: #aaa49f;
+}
+#app_webview .enchants-list > li > .about .lv dd {
+  margin-left: -4px;
+  padding-left: 20px;
+  text-shadow: 2px 2px 1px #5c503a, -2px -2px 1px #5c503a, -2px 2px 1px #5c503a, 2px -2px 1px #5c503a, 0 2px 1px #5c503a, 0 -2px 1px #5c503a, -2px 0 1px #5c503a, 2px 0 1px #5c503a;
+  background: #dedcd8;
+  font-size: var(--font-size-small);
+}
+#app_webview .enchants-list > li > .about .lv dd .initial {
+  font-size: var(--font-size-base3);
+}
+#app_webview .enchants-list > li > .about .common-icon-enchant-rank {
+  margin-left: -4px;
+}
+#app_webview .enchants-list > li > .about .name {
+  flex: 1;
+  margin: 0 4px;
+  line-height: 1.2;
+}
+#app_webview .enchants-list > li > .detail {
+  font-size: var(--font-size-small);
+  line-height: 1.3;
+}
+#app_webview .enchants-list > li > .detail:before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(118, 105, 81, 0) 0%, #766951 30px, #766951 calc(100% - 30px), rgba(118, 105, 81, 0) 100%);
+  opacity: 0.5;
+}
+#app_webview .enchants-list > li > .detail:before {
+  margin: 6px 0;
+}
+#app_webview .page-announce-list > li + li {
+  margin-top: 12px;
+}
+#app_webview .page-announce-list-item {
+  position: relative;
+  box-sizing: border-box;
+  padding: 0;
+  z-index: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100px;
+  padding-bottom: 12px;
+  font-weight: bold;
+}
+#app_webview .page-announce-list-item:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: -1px;
+  right: 0;
+  border-image-source: var(--bg-window-sub);
+  border-image-slice: 19 19 20 19 fill;
+  border-image-width: 21px 21px 22px 21px;
+  z-index: -1;
+  pointer-events: none;
+}
+#app_webview .page-announce-list-item > .i-headline {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  min-height: 24px;
+  margin-top: -4px;
+}
+#app_webview .page-announce-list-item > .i-headline > .i-type,
+#app_webview .page-announce-list-item > .i-headline > .i-new {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#app_webview .page-announce-list-item > .i-headline > .i-type img,
+#app_webview .page-announce-list-item > .i-headline > .i-new img {
+  height: 24px;
+}
+#app_webview .page-announce-list-item > .i-headline > .i-date {
+  flex-basis: 100%;
+  font-size: var(--font-size-small);
+  line-height: 100%;
+  letter-spacing: -0.03em;
+  margin-left: 8px;
+  white-space: nowrap;
+}
+#app_webview .page-announce-list-item > .i-headline > .i-new {
+  margin-left: auto;
+  margin-right: 8px;
+}
+#app_webview .page-announce-list-item > .i-link {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-grow: 2;
+  margin-top: 4px;
+  padding: 0 16px;
+  font-size: var(--font-size-base2);
+}
+#app_webview .page-announce-list-item > .i-link:after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+#app_webview .page-announce-list-item > .i-link:hover {
+  text-decoration: underline;
+  text-decoration-color: #766951;
+}
+#app_webview .page-announce-list-item > .i-banner {
+  margin-top: 4px;
+  padding: 0 16px;
+  text-align: center;
+}
+#app_webview .page-announce-list-item > .i-banner img {
+  max-width: 100%;
+}
+#app_webview .page-announce-detail > .i-headline {
+  display: flex;
+  align-items: center;
+}
+#app_webview .page-announce-detail > .i-headline > .i-type {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+#app_webview .page-announce-detail > .i-headline > .i-date {
+  margin-left: 8px;
+}
+#app_webview .page-announce-detail > .i-title {
+  font-size: var(--font-size-large);
+  font-weight: bold;
+  padding-bottom: 4px;
+  margin: 8px 0;
+}
+#app_webview .page-announce-detail > .i-title:after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(118, 105, 81, 0) 0%, #766951 30px, #766951 calc(100% - 30px), rgba(118, 105, 81, 0) 100%);
+  opacity: 0.5;
+}
+#app_webview .page-announce-detail > .i-text {
+  font-size: var(--font-size-base2);
+}
+#app_webview .page-help-category-list {
+  padding: 4px 0 40px;
+}
+#app_webview .page-help-category-list > li + li {
+  margin-top: 4px;
+}
+#app_webview .page-help-category-list :where(details[open]) .i-category-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 348px;
+  height: 52px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--button-w348);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--button-w348-active);
+}
+#app_webview .page-help-category-list :where(details:not([open])) .i-category-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 348px;
+  height: 52px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--button-w348);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+}
+#app_webview .page-help-category-list :where(details:not([open])) .i-category-button:after {
+  transform: rotate(-90deg);
+}
+#app_webview .page-help-category-list .i-category-button {
+  flex-direction: row-reverse;
+  justify-content: flex-end !important;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 32px;
+  padding-right: 32px;
+  font-size: var(--font-size-base3);
+  font-weight: bold;
+  letter-spacing: -0.5px;
+}
+#app_webview .page-help-category-list .i-category-button:after {
+  content: "▼";
+  margin-right: 8px;
+  transition: 0.2s transform;
+}
+#app_webview .page-help-category-list .i-help-list {
+  width: 308px;
+  margin: auto;
+}
+#app_webview .page-help-category-list .i-help-list > li {
+  margin-top: 4px;
+}
+#app_webview .page-help-category-list .i-help-list .i-help-item-button {
+  padding: 2px 4px;
+  border-radius: 8px;
+  text-indent: 1em;
+  border: 1px solid #766951;
+  font-size: var(--font-size-base3);
+  font-weight: bold;
+  letter-spacing: -0.5px;
+  cursor: pointer;
+  background: #ffffff;
+}
+#app_webview .page-help-category-list .i-help-list .i-help-item-button.active {
+  background: #766951;
+  color: #ffffff;
+}
+#app_webview .common-side-frame.i-thin > .i-list .page-help-category-list :where(details[open]) .i-category-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 266px;
+  height: 52px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--button-w266);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--button-w266-active);
+}
+#app_webview .common-side-frame.i-thin > .i-list .page-help-category-list :where(details:not([open])) .i-category-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 266px;
+  height: 52px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--button-w266);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+}
+#app_webview .common-side-frame.i-thin > .i-list .page-help-category-list .i-help-list {
+  width: 226px;
+}
+#app_webview .page-announce-detail,
+#app_webview .page-help-detail {
+  padding: 4px;
+}
+#app_webview .simplebar-scrollable-y .page-announce-detail,
+#app_webview .simplebar-scrollable-y .page-help-detail {
+  padding-right: 0;
+}
+#app_webview .page-term {
+  padding: 8px 16px;
+  font-size: 0.9rem;
+  line-height: 1.7em;
+}
+#app_webview .page-term h2 {
+  margin-bottom: 16px;
+  line-height: initial;
+}
+#app_webview .page-term h2:nth-of-type(n+2) {
+  margin-top: 32px;
+}
+#app_webview .page-term h3 {
+  margin: 16px 0;
+  font-weight: 600;
+  font-size: 1.3rem;
+}
+#app_webview .page-term h4 {
+  margin: 4px 0;
+  font-weight: 600;
+}
+#app_webview .page-term > p,
+#app_webview .page-term > ol,
+#app_webview .page-term > ul {
+  margin: 16px 0;
+}
+#app_webview .page-term > ol > li,
+#app_webview .page-term > ul > li {
+  margin: 16px 0;
+}
+#app_webview .page-term ol,
+#app_webview .page-term ul {
+  list-style-type: none;
+}
+#app_webview .page-term ol > li,
+#app_webview .page-term ul > li {
+  position: relative;
+}
+#app_webview .page-term ol > li {
+  padding-left: 1.75rem;
+}
+#app_webview .page-term ol > li > .number {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-weight: 600;
+}
+#app_webview .page-term ul > li {
+  padding-left: 1rem;
+}
+#app_webview .page-term ul > li:before {
+  content: "・";
+  display: inline-block;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+#app_webview .page-term .supplement {
+  color: #aaa49f;
+}
+#app_webview .page-home-bottom .i-tab-list {
+  margin-bottom: 12px;
+}
+#app_webview .page-home-bottom .i-tab-content-window {
+  position: relative;
+  box-sizing: border-box;
+  padding: 20px;
+  z-index: 0;
+}
+#app_webview .page-home-bottom .i-tab-content-window:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0px;
+  right: 0;
+  border-image-source: var(--bg-window-main);
+  border-image-slice: 21 21 21 21 fill;
+  border-image-width: 23px 23px 23px 23px;
+  z-index: -1;
+  pointer-events: none;
+}
+#app_webview .page-home-bottom .common-side-frame {
+  --font-size-xlarge: 1.53rem;
+  --font-size-large: 1.275rem;
+  --font-size-base: 1.105rem;
+  --font-size-base2: 1.02rem;
+  --font-size-base3: 0.935rem;
+  --font-size-small: 0.765rem;
+  --font-size-xsmall: 0.68rem;
+  font-size: var(--font-size-base);
+  line-height: 1.5em;
+}
+#app_webview .page-home-bottom .common-side-frame .page-announce-list-item {
+  min-height: 80px;
+}
+#app_webview .page-home-bottom .common-side-frame .page-announce-list-item > .i-headline {
+  margin-top: -2px;
+  min-height: 20px;
+}
+#app_webview .page-home-bottom .common-side-frame .page-announce-list-item > .i-headline .i-type img,
+#app_webview .page-home-bottom .common-side-frame .page-announce-list-item > .i-headline .i-new img {
+  height: 20px;
+}
+#app_webview .page-home-bottom .common-side-frame .page-announce-list-item .i-date {
+  margin-left: 4px;
+}
+#app_webview .page-home-bottom-help {
+  display: flex;
+  height: 100%;
+}
+#app_webview .page-home-bottom-help > iframe {
+  width: 100%;
+}
+#app_webview .page-help.i-home-bottom,
+#app_webview .page-help-detail.i-home-bottom,
+#app_webview .page-announce.i-home-bottom,
+#app_webview .page-announce-detail.i-home-bottom {
+  --font-size-xlarge: 1.53rem;
+  --font-size-large: 1.275rem;
+  --font-size-base: 1.105rem;
+  --font-size-base2: 1.02rem;
+  --font-size-base3: 0.935rem;
+  --font-size-small: 0.765rem;
+  --font-size-xsmall: 0.68rem;
+  font-size: var(--font-size-base);
+  line-height: 1.5em;
+}
+
+html.for-android {
+  font-size: 13px;
+}
+html.for-android #app_webview .common-side-frame > .i-list {
+  width: calc(266px + 24px);
+}
+html.for-android #app_webview .common-side-frame > .i-list .page-help-category-list :where(details[open]) .i-category-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 266px;
+  height: 52px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--button-w266);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+  color: #ffffff;
+  background-image: var(--button-w266-active);
+}
+html.for-android #app_webview .common-side-frame > .i-list .page-help-category-list :where(details:not([open])) .i-category-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 266px;
+  height: 52px;
+  box-sizing: border-box;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  background-image: var(--button-w266);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  line-height: 120%;
+  cursor: pointer;
+}
+html.for-android #app_webview .common-side-frame > .i-list .page-help-category-list .i-category-button {
+  width: 100%;
+  min-height: 3.5rem;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+html.for-android #app_webview .common-side-frame > .i-list .page-help-category-list .i-help-list {
+  width: 226px;
+}
+html.for-android #app_webview .page-announce-list-item {
+  min-height: 80px;
+}
+html.for-android #app_webview .page-announce-list-item > .i-headline {
+  margin-top: -2px;
+  min-height: 20px;
+}
+html.for-android #app_webview .page-announce-list-item > .i-headline .i-type img,
+html.for-android #app_webview .page-announce-list-item > .i-headline .i-new img {
+  height: 20px;
+}
+html.for-android #app_webview .page-announce-list-item > .i-headline .i-date {
+  margin-left: 4px;
+}
+html.for-android #app_webview .page-term {
+  font-size: 1.2rem;
+}
+html.for-android #app_webview .page-term ol > li {
+  padding-left: 2.4rem;
+}
+html.for-android #app_webview .page-term ul > li {
+  padding-left: 1.2rem;
+}
+
+/*# sourceMappingURL=base.css.map */

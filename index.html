@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<!-- saved from url=(0049)https://assets.karinchan-rpg.com/webgl/index.html -->
+<html lang="ja"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Cache-Control" content="no-cache">
+    <link rel="stylesheet" href="./style.css">
+  <script async="" src="./js"></script></head>
+  <body>
+    <div id="unity-container" class="unity-desktop">
+      <canvas id="unity-canvas" width="1280" height="720" style="width: 1280px; height: 720px; cursor: default;"></canvas>
+      <div id="unity-loading-bar" style="display: none;">
+        <div id="unity-logo"></div>
+      </div>
+    </div>
+    <script>
+      var container = document.querySelector("#unity-container");
+      var canvas = document.querySelector("#unity-canvas");
+      var loadingBar = document.querySelector("#unity-loading-bar");
+      var fullscreenButton = document.querySelector("#unity-fullscreen-button");
+      var warningBanner = document.querySelector("#unity-warning");
+      var gameInstance = null;
+
+      function unityShowBanner(msg, type) {
+        function updateBannerVisibility() {
+          warningBanner.style.display = warningBanner.children.length ? 'block' : 'none';
+        }
+        var div = document.createElement('div');
+        div.innerHTML = msg;
+        warningBanner.appendChild(div);
+        if (type == 'error') div.style = 'background: red; padding: 10px;';
+        else {
+          if (type == 'warning') div.style = 'background: yellow; padding: 10px;';
+          setTimeout(function() {
+            warningBanner.removeChild(div);
+            updateBannerVisibility();
+          }, 5000);
+        }
+        updateBannerVisibility();
+      }
+
+      var buildUrl = "1_18_1_80f1d4c01cae2e06/Build";
+      var loaderUrl = buildUrl + "/e40682cd4a2e8826aa72fb3216daf773.loader.js";
+      var config = {
+        dataUrl: buildUrl + "/a2e38bcf81e3ccd554764c173eb81008.data.gz",
+        frameworkUrl: buildUrl + "/168cf8b37785a6b33d80d825d804972f.framework.js.gz",
+        codeUrl: buildUrl + "/67802f98f5b26550d7fe6284e690c4f9.wasm.gz",
+        streamingAssetsUrl: "1_18_1_80f1d4c01cae2e06/StreamingAssets",
+        companyName: "EXNOA",
+        productName: "maokarin_ap",
+        productVersion: "1.18.1",
+        showBanner: unityShowBanner,
+      };
+
+
+      if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
+
+        var meta = document.createElement('meta');
+        meta.name = 'viewport';
+        meta.content = 'width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes';
+        document.getElementsByTagName('head')[0].appendChild(meta);
+        container.className = "unity-mobile";
+        canvas.className = "unity-mobile";
+
+        unityShowBanner('WebGL builds are not supported on mobile devices.');
+      } else {
+        canvas.style.width = "1280px";
+        canvas.style.height = "720px";
+      }
+
+      loadingBar.style.display = "block";
+
+      var script = document.createElement("script");
+      script.src = loaderUrl;
+      script.onload = () => {
+        deleteOldCacheByName("UnityCache", "RequestStore", "/a2e38bcf81e3ccd554764c173eb81008.data.gz", () => {
+          createUnityInstance(canvas, config, (progress) => {
+          }).then((unityInstance) => {
+            gameInstance = unityInstance;
+            loadingBar.style.display = "none";
+          }).catch((message) => {
+            alert(message);
+          });
+        });
+      };
+      document.body.appendChild(script);
+
+      function parentGetDmmId(objectName, methodName) {
+        window.parent.postMessage( JSON.stringify( {"key":"GetDmmId", "objectName":objectName, "methodName":methodName} ), 'https://osapi.dmm.com');
+      }
+
+      function parentGetAuthToken(objectName, methodName) {
+        window.parent.postMessage( JSON.stringify( {"key":"GetAuthToken", "objectName":objectName, "methodName":methodName} ), 'https://osapi.dmm.com');
+      }
+
+      function parentGetApiUrl(objectName, methodName) {
+        window.parent.postMessage( JSON.stringify( {"key":"GetApiUrl", "objectName":objectName, "methodName":methodName} ), 'https://osapi.dmm.com');
+      }
+
+      function parentReload(){
+        window.parent.postMessage( JSON.stringify( {"key":"Reload"} ), 'https://osapi.dmm.com');
+      }
+
+      function parentGetEnvName(objectName, methodName) {
+        window.parent.postMessage( JSON.stringify( {"key":"EnvName", "objectName":objectName, "methodName":methodName} ), 'https://osapi.dmm.com');
+      }
+
+      function parentGetEnvType(objectName, methodName) {
+        window.parent.postMessage( JSON.stringify( {"key":"GameType", "objectName":objectName, "methodName":methodName} ), 'https://osapi.dmm.com');
+      }
+
+      function deleteOldCacheByName(databaseName, storeName, activeName, callback) {
+          const request = indexedDB.open(databaseName);
+
+          let operationCompleted = false;
+          let isDeleted = false;
+
+          request.onsuccess = (event) => {
+              const db = event.target.result;
+
+              let transaction;
+              try {
+                  transaction = db.transaction([storeName], 'readwrite');
+              } catch (error) {
+                  console.error('Transaction failed:', error.message);
+                  if (!operationCompleted) {
+                      operationCompleted = true;
+                      callback();
+                  }
+                  return;
+              }
+
+              const store = transaction.objectStore(storeName);
+
+              store.openCursor().onsuccess = (event) => {
+                  const cursor = event.target.result;
+                  if (cursor) {
+                      const key = cursor.key;
+
+                      if (key.includes(activeName)) {
+                      } else {
+                          store.delete(key);
+                          isDeleted = true;
+                      }
+
+                      cursor.continue();
+                  } else {
+                      if (isDeleted) {
+                          deleteCache("/idbfs", "FILE_DATA");
+                      } else {
+                      }
+                      operationCompleted = true;
+                      callback();
+                  }
+              };
+
+              store.openCursor().onerror = (event) => {
+                  console.error('Error during cursor operation:', event.target.error);
+                  if (!operationCompleted) {
+                      operationCompleted = true;
+                      callback();
+                  }
+              };
+          };
+
+          request.onerror = (event) => {
+              console.error(`Failed to open database ${databaseName}:`, event.target.error);
+              if (!operationCompleted) {
+                  operationCompleted = true;
+                  callback();
+              }
+          };
+
+          request.onblocked = () => {
+              console.warn('Database open request was blocked.');
+              if (!operationCompleted) {
+                  operationCompleted = true;
+                  callback();
+              }
+          };
+      };
+
+
+      function deleteCache(databaseName, storeName) {
+          const request = indexedDB.open(databaseName);
+
+          request.onsuccess = (event) => {
+              const db = event.target.result;
+
+              let transaction;
+              try {
+                  transaction = db.transaction([storeName], 'readwrite');
+              } catch (error) {
+                  console.error('Transaction failed:', error.message);
+                  return;
+              }
+
+              const store = transaction.objectStore(storeName);
+
+              store.openCursor().onsuccess = (event) => {
+                  const cursor = event.target.result;
+                  if (cursor) {
+                      const key = cursor.key;
+                      store.delete(key);
+
+                      cursor.continue();
+                  }
+              };
+
+              store.openCursor().onerror = (event) => {
+                  console.error('Error during cursor operation:', event.target.error);
+              };
+          };
+
+          request.onerror = (event) => {
+              console.error(`Failed to open database ${databaseName}:`, event.target.error);
+          };
+
+          request.onblocked = () => {
+              console.warn('Database open request was blocked.');
+          };
+      };
+
+      window.addEventListener('message', function(event) {
+        var jsonData = JSON.parse(event.data);
+        gameInstance.SendMessage(jsonData.objectName, jsonData.methodName, jsonData.result);
+      }, false);
+
+      <!-- Google tag (gtag.js) -->
+      function initializeGA4(tagId, objectName, methodName){
+        if( !window.gtag ){
+           var scriptTag = document.createElement('script');
+           scriptTag.async = true;
+           scriptTag.src = 'https://www.googletagmanager.com/gtag/js?id=' + tagId;
+
+           scriptTag.onload = function () {
+               window.dataLayer = window.dataLayer || [];
+               function gtag(){dataLayer.push(arguments);}
+               window.gtag = gtag;
+               window.gtag('js', new Date());
+               window.gtag('set', {'cookie_expires': 7200, 'cookie_flags': 'SameSite=None;Secure'});
+
+               gameInstance.SendMessage(objectName, methodName);
+           };
+           document.head.appendChild(scriptTag);
+        }
+      }
+      var isUserInit = false;
+      function setUserIdGA4(tagId, userId, env, isAdult){
+        if( window.gtag && !isUserInit ){
+            window.gtag('config', tagId, {'user_properties': {'user_id': userId, 'env_name':env, 'is_adult':isAdult}});
+            isUserInit = true;
+        }
+      }
+      function logEventGA4(eventName, eventParams){
+        var eventParamsObj = eventParams ? JSON.parse(eventParams) : {};
+        if( window.gtag ){
+            window.gtag('event', eventName, eventParamsObj);
+        }
+      }
+    </script><script src="./e40682cd4a2e8826aa72fb3216daf773.loader.js.ダウンロード"></script>
+  
+
+<script src="./168cf8b37785a6b33d80d825d804972f.framework.js.gz"></script></body></html>
